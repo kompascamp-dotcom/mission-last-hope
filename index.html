@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="ru">
 <head>
@@ -5,6 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#09111f">
 <title>Миссия: Последняя надежда</title>
+
 <style>
 :root {
   --bg:#080f1c;
@@ -19,8 +21,11 @@
 }
 *{box-sizing:border-box}
 body{
-  margin:0;background:radial-gradient(ellipse at 50% 0%,#18304a 0%,var(--bg) 58%);
-  color:var(--text);font-family:Arial,sans-serif;min-height:100vh;
+  margin:0;
+  background:radial-gradient(ellipse at 50% 0%,#18304a 0%,var(--bg) 58%);
+  color:var(--text);
+  font-family:Arial,sans-serif;
+  min-height:100vh;
 }
 button,input{font:inherit}
 button{cursor:pointer}
@@ -42,6 +47,7 @@ input{width:100%;padding:14px;border:1px solid #334b66;background:#091522;color:
 input:focus{border-color:var(--blue)}
 .primary{width:100%;padding:15px;border:0;border-radius:10px;background:linear-gradient(90deg,#168fc7,#45c9f3);color:#061321;font-weight:bold;margin-top:22px}
 .primary:hover{filter:brightness(1.1)}
+.primary:disabled{opacity:.5;cursor:wait}
 .small{font-size:12px;color:var(--muted);line-height:1.6;margin-top:14px}
 .hidden{display:none!important}
 .dashboard-head{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}
@@ -60,8 +66,10 @@ input:focus{border-color:var(--blue)}
 .progress-line{height:8px;background:#293b50;border-radius:10px;overflow:hidden;margin-top:12px}
 .progress-fill{height:100%;width:0;background:linear-gradient(90deg,#1d9bcf,#65e1b5);transition:width .3s}
 .section-title{margin:28px 0 6px;font-size:18px}
-.secondary{background:#263b53;color:white;border:1px solid #3b536d;border-radius:9px;padding:11px 15px}
 footer{text-align:center;color:#657b94;font-size:11px;margin-top:35px;line-height:1.8}
+.message{margin-top:15px;padding:12px;border-radius:9px;font-size:13px;line-height:1.5}
+.error{background:#351d29;color:#ffb3b7;border:1px solid #713c48}
+.success{background:#12332f;color:#9be7ca;border:1px solid #398c79}
 @media(max-width:520px){
  .container{padding-top:20px}
  .hero{padding-top:45px}
@@ -71,8 +79,10 @@ footer{text-align:center;color:#657b94;font-size:11px;margin-top:35px;line-heigh
 }
 </style>
 </head>
+
 <body>
 <div class="container">
+
   <div class="top">
     <div class="logo">СЕКРЕТНАЯ ОРГАНИЗАЦИЯ</div>
     <div class="status">● УРОВЕНЬ УГРОЗЫ: КРИТИЧЕСКИЙ</div>
@@ -82,49 +92,81 @@ footer{text-align:center;color:#657b94;font-size:11px;margin-top:35px;line-heigh
     <div class="hero">
       <div class="eyebrow">ЧРЕЗВЫЧАЙНАЯ МИРОВАЯ МИССИЯ</div>
       <h1>ПОСЛЕДНЯЯ<br><span>НАДЕЖДА</span></h1>
-      <p class="subtitle">Мир оказался на грани катастрофы. Неизвестный вирус угрожает уничтожить всё живое. Только вы можете найти компоненты вакцины и остановить заражение.</p>
-      <div class="alert">ВНИМАНИЕ: ВРЕМЯ ОГРАНИЧЕНО. У ВАС ЕСТЬ 80 МИНУТ.</div>
+      <p class="subtitle">
+        Мир оказался на грани катастрофы. Неизвестный вирус угрожает
+        уничтожить всё живое. Только вы можете найти компоненты вакцины
+        и остановить заражение.
+      </p>
+      <div class="alert">
+        ВНИМАНИЕ: ВРЕМЯ ОГРАНИЧЕНО. У ВАС ЕСТЬ 80 МИНУТ.
+      </div>
     </div>
 
     <div class="panel">
       <h2>Регистрация команды</h2>
-      <p class="description">Агенты, представьтесь. Создайте команду и получите доступ к секретной миссии.</p>
+      <p class="description">
+        Агенты, представьтесь. Создайте команду и получите доступ
+        к секретной миссии.
+      </p>
+
       <form id="registerForm">
         <label for="team">Название команды</label>
-        <input id="team" maxlength="30" placeholder="Например: Мстители" required>
+        <input id="team" maxlength="30"
+          placeholder="Например: Мстители" required>
+
         <label for="members">Имена участников</label>
-        <input id="members" maxlength="200" placeholder="Иван, Мария, Алексей">
-        <button class="primary" type="submit">НАЧАТЬ МИССИЮ →</button>
+        <input id="members" maxlength="200"
+          placeholder="Иван, Мария, Алексей">
+
+        <button class="primary" id="registerBtn" type="submit">
+          НАЧАТЬ МИССИЮ →
+        </button>
       </form>
-      <p class="small">Используйте один телефон на команду. Не закрывайте страницу во время миссии.</p>
+
+      <div id="welcomeMessage"></div>
+
+      <p class="small">
+        Используйте один телефон на команду. Не закрывайте страницу
+        во время миссии.
+      </p>
     </div>
   </section>
 
   <section id="game" class="hidden">
     <div class="panel">
+
       <div class="dashboard-head">
         <div>
           <div class="tag">ЗАРЕГИСТРИРОВАННАЯ КОМАНДА</div>
           <div class="team-name" id="teamTitle"></div>
           <div class="small" id="memberTitle"></div>
         </div>
-        <button class="secondary" id="resetBtn">Сбросить демо</button>
       </div>
 
       <div class="timer-box">
         <div class="timer-label">ВРЕМЯ ДО ЗАВЕРШЕНИЯ МИССИИ</div>
         <div class="timer" id="timer">80:00</div>
         <div class="small" id="timerStatus">Миссия ещё не запущена</div>
-        <button class="primary" id="startBtn">ЗАПУСТИТЬ МИССИЮ</button>
+
+        <button class="primary" id="startBtn">
+          ЗАПУСТИТЬ МИССИЮ
+        </button>
       </div>
 
       <h2 class="section-title">База найденных компонентов</h2>
-      <p class="description">В городе спрятаны шесть компонентов. Найдите все шесть и возвращайтесь в штаб.</p>
+      <p class="description">
+        В городе спрятаны шесть компонентов. Найдите все шесть
+        и возвращайтесь в штаб.
+      </p>
+
       <div class="dashboard-head">
         <span class="small">Прогресс поиска</span>
         <strong id="progressText">0 / 6</strong>
       </div>
-      <div class="progress-line"><div class="progress-fill" id="progressFill"></div></div>
+
+      <div class="progress-line">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
 
       <div class="grid" id="ingredients">
         <div class="ingredient"><div class="number">ТОЧКА 01</div><div class="symbol">🔒</div><div class="name">Не обнаружен</div></div>
@@ -134,7 +176,11 @@ footer{text-align:center;color:#657b94;font-size:11px;margin-top:35px;line-heigh
         <div class="ingredient"><div class="number">ТОЧКА 05</div><div class="symbol">🔒</div><div class="name">Не обнаружен</div></div>
         <div class="ingredient"><div class="number">ТОЧКА 06</div><div class="symbol">🔒</div><div class="name">Не обнаружен</div></div>
       </div>
-      <p class="small">Компоненты будут открываться после сканирования настоящих QR-кодов. Система проверки QR будет подключена на следующем этапе.</p>
+
+      <p class="small">
+        Компоненты будут открываться после сканирования QR-кодов.
+        Система проверки QR будет подключена на следующем этапе.
+      </p>
     </div>
   </section>
 
@@ -142,87 +188,234 @@ footer{text-align:center;color:#657b94;font-size:11px;margin-top:35px;line-heigh
     МИССИЯ: ПОСЛЕДНЯЯ НАДЕЖДА<br>
     СЕКРЕТНЫЙ ПРОЕКТ · РОЖДЕСТВЕНСКАЯ ИГРА
   </footer>
+
 </div>
 
-<script>
-const STORAGE_KEY = "lastHopeDemo";
+<!-- Firebase -->
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
 
-let state = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
-let interval = null;
+<script>
+const firebaseConfig = {
+  apiKey: "AIzaSyB8A-iJbj9CcAhs0mE5NMxTn6pLmv2s46I",
+  authDomain: "mission-last-hope.firebaseapp.com",
+  projectId: "mission-last-hope",
+  storageBucket: "mission-last-hope.firebasestorage.app",
+  messagingSenderId: "124332491041",
+  appId: "1:124332491041:web:c9287ff4912544fcebbe60"
+};
+
+firebase.initializeApp(firebaseConfig);
+
+const auth = firebase.auth();
+const db = firebase.firestore();
 
 const $ = id => document.getElementById(id);
+const GAME_DURATION = 80 * 60 * 1000;
 
-function save() {
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+let currentUser = null;
+let teamData = null;
+let timerInterval = null;
+let unsubscribe = null;
+let timerExpiredSaved = false;
+
+function showMessage(elementId, message, type) {
+  $(elementId).innerHTML = "";
+  const div = document.createElement("div");
+  div.className = "message " + type;
+  div.textContent = message;
+  $(elementId).appendChild(div);
 }
 
 function showGame() {
   $("welcome").classList.add("hidden");
   $("game").classList.remove("hidden");
-  $("teamTitle").textContent = state.team;
-  $("memberTitle").textContent = state.members || "Состав команды не указан";
+
+  if (!teamData) return;
+
+  $("teamTitle").textContent = teamData.teamName || "";
+  $("memberTitle").textContent =
+    teamData.members || "Состав команды не указан";
+
+  renderProgress();
   renderTimer();
+}
+
+function showWelcome() {
+  $("game").classList.add("hidden");
+  $("welcome").classList.remove("hidden");
+}
+
+function renderProgress() {
+  const ingredients = Array.isArray(teamData.ingredients)
+    ? teamData.ingredients
+    : [];
+
+  const count = ingredients.length;
+
+  $("progressText").textContent = count + " / 6";
+  $("progressFill").style.width = (count / 6 * 100) + "%";
 }
 
 function renderTimer() {
-  if (!state || !state.startedAt || state.finished) {
-    $("timer").textContent = state && state.finished ? "00:00" : "80:00";
+  if (!teamData) return;
+
+  if (!teamData.startedAt) {
+    $("timer").textContent = "80:00";
+    $("timerStatus").textContent = "Миссия ещё не запущена";
+    $("startBtn").classList.remove("hidden");
     return;
   }
 
-  const remaining = Math.max(0, 80 * 60 - Math.floor((Date.now() - state.startedAt) / 1000));
-  const min = Math.floor(remaining / 60);
-  const sec = remaining % 60;
-  $("timer").textContent = String(min).padStart(2,"0") + ":" + String(sec).padStart(2,"0");
+  const remaining = Math.max(
+    0,
+    GAME_DURATION - (Date.now() - teamData.startedAt)
+  );
 
-  if (remaining === 0) {
-    state.finished = true;
-    save();
+  const minutes = Math.floor(remaining / 60000);
+  const seconds = Math.floor((remaining % 60000) / 1000);
+
+  $("timer").textContent =
+    String(minutes).padStart(2, "0") + ":" +
+    String(seconds).padStart(2, "0");
+
+  if (remaining <= 0) {
     $("timerStatus").textContent = "ВРЕМЯ ИСТЕКЛО";
-    clearInterval(interval);
-  }
-}
-
-function startTimer() {
-  if (!state.startedAt) {
-    state.startedAt = Date.now();
-    save();
-  }
-  $("startBtn").classList.add("hidden");
-  $("timerStatus").textContent = "МИССИЯ АКТИВНА";
-  renderTimer();
-  interval = setInterval(renderTimer, 1000);
-}
-
-$("registerForm").addEventListener("submit", event => {
-  event.preventDefault();
-  state = {
-    team: $("team").value.trim(),
-    members: $("members").value.trim(),
-    startedAt: null,
-    finished: false
-  };
-  save();
-  showGame();
-});
-
-$("startBtn").addEventListener("click", startTimer);
-
-$("resetBtn").addEventListener("click", () => {
-  if (!confirm("Сбросить демонстрационную регистрацию на этом телефоне?")) return;
-  clearInterval(interval);
-  localStorage.removeItem(STORAGE_KEY);
-  location.reload();
-});
-
-if (state && state.team) {
-  showGame();
-  if (state.startedAt && !state.finished) {
     $("startBtn").classList.add("hidden");
+
+    if (!teamData.finished && !timerExpiredSaved) {
+      timerExpiredSaved = true;
+      db.collection("teams").doc(currentUser.uid).update({
+        finished: true
+      }).catch(error => {
+        console.error("Не удалось сохранить окончание:", error);
+      });
+    }
+  } else {
     $("timerStatus").textContent = "МИССИЯ АКТИВНА";
-    interval = setInterval(renderTimer, 1000);
+    $("startBtn").classList.add("hidden");
   }
 }
+
+function listenToTeam() {
+  if (unsubscribe) unsubscribe();
+
+  unsubscribe = db.collection("teams")
+    .doc(currentUser.uid)
+    .onSnapshot(snapshot => {
+      if (!snapshot.exists) {
+        teamData = null;
+        showWelcome();
+        return;
+      }
+
+      teamData = snapshot.data();
+      timerExpiredSaved = false;
+
+      showGame();
+
+      clearInterval(timerInterval);
+      if (teamData.startedAt && !teamData.finished) {
+        timerInterval = setInterval(renderTimer, 1000);
+      }
+    }, error => {
+      console.error(error);
+      showMessage(
+        "welcomeMessage",
+        "Не удалось загрузить данные команды. Проверьте подключение и настройки Firestore.",
+        "error"
+      );
+    });
+}
+
+$("registerForm").addEventListener("submit", async event => {
+  event.preventDefault();
+
+  if (!currentUser) {
+    showMessage("welcomeMessage", "Подключаемся к системе. Попробуйте ещё раз через несколько секунд.", "error");
+    return;
+  }
+
+  const teamName = $("team").value.trim();
+  const members = $("members").value.trim();
+
+  if (!teamName) return;
+
+  $("registerBtn").disabled = true;
+  $("registerBtn").textContent = "РЕГИСТРАЦИЯ...";
+
+  try {
+    const docRef = db.collection("teams").doc(currentUser.uid);
+    const existing = await docRef.get();
+
+    if (existing.exists) {
+      showMessage("welcomeMessage", "На этом телефоне уже зарегистрирована команда.", "error");
+      listenToTeam();
+      return;
+    }
+
+    await docRef.set({
+      teamName: teamName,
+      members: members,
+      registeredAt: firebase.firestore.FieldValue.serverTimestamp(),
+      startedAt: null,
+      finished: false,
+      ingredients: []
+    });
+
+    showMessage("welcomeMessage", "Команда успешно зарегистрирована!", "success");
+    listenToTeam();
+
+  } catch (error) {
+    console.error(error);
+    showMessage(
+      "welcomeMessage",
+      "Ошибка регистрации: " + error.message,
+      "error"
+    );
+  } finally {
+    $("registerBtn").disabled = false;
+    $("registerBtn").textContent = "НАЧАТЬ МИССИЮ →";
+  }
+});
+
+$("startBtn").addEventListener("click", async () => {
+  if (!currentUser || !teamData || teamData.startedAt) return;
+
+  $("startBtn").disabled = true;
+  $("startBtn").textContent = "ЗАПУСК...";
+
+  try {
+    await db.collection("teams").doc(currentUser.uid).update({
+      startedAt: Date.now()
+    });
+  } catch (error) {
+    console.error(error);
+    alert("Не удалось запустить миссию: " + error.message);
+  } finally {
+    $("startBtn").disabled = false;
+    $("startBtn").textContent = "ЗАПУСТИТЬ МИССИЮ";
+  }
+});
+
+async function initialize() {
+  try {
+    const result = await auth.signInAnonymously();
+    currentUser = result.user;
+    listenToTeam();
+  } catch (error) {
+    console.error(error);
+    showMessage(
+      "welcomeMessage",
+      "Не удалось подключиться к системе: " + error.message,
+      "error"
+    );
+  }
+}
+
+initialize();
 </script>
+
 </body>
 </html>
