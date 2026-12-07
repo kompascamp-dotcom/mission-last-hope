@@ -218,8 +218,6 @@ footer{text-align:center;color:#657b94;font-size:11px;margin-top:35px;line-heigh
       </div>
       <div id="hostControls" class="hidden">
         <div class="tag">ВЕДУЩИЙ АВТОРИЗОВАН</div>
-        <button class="secondary" id="newGameBtn">НОВАЯ ИГРА</button>
-        <div id="newGameMessage"></div>
         <div class="tag" style="margin-top:24px">ФИНАЛЬНЫЙ ПРОТОКОЛ № 006</div>
       <h2 style="margin-top:12px">Идентификация команды</h2>
       <p class="description">Выберите свою команду из списка зарегистрированных агентов.</p>
@@ -275,6 +273,10 @@ footer{text-align:center;color:#657b94;font-size:11px;margin-top:35px;line-heigh
     <div class="finale-reference" id="finaleReference"></div>
     <div class="finale-step" id="finaleStep"></div>
     <button class="finale-button" id="finaleNextBtn">ПРОДОЛЖИТЬ →</button>
+    <div id="newGameHostArea" class="hidden">
+      <button class="secondary" id="newGameBtn" type="button" style="margin-top:18px">НОВАЯ ИГРА</button>
+      <div id="newGameMessage"></div>
+    </div>
   </div>
 </div>
 
@@ -981,6 +983,7 @@ function renderFinaleScene(stage){
   $("finaleStar").classList.toggle("hidden",!scene.star);
   $("finaleNextBtn").textContent=scene.last?"ИСТОРИЯ ПРОДОЛЖАЕТСЯ В ТВОЕЙ ЖИЗНИ":scene.button;
   $("finaleNextBtn").disabled=!!scene.last;
+  $("newGameHostArea").classList.toggle("hidden",!(scene.last&&isAdmin()));
 }
 
 async function advanceFinale(){
@@ -1079,7 +1082,7 @@ $("newGameBtn").addEventListener("click",async()=>{
     [teamUnsubscribe,attemptsUnsubscribe,finaleUnsubscribe].forEach(fn=>{if(fn)fn();});
     currentSessionId=newRef.id;terminalTeams=[];finalAttempts={};finaleData=null;
     $("finaleOverlay").classList.add("hidden");initializeTerminal();
-    showMessage("newGameMessage","Новая игра создана. QR-ссылки без изменений теперь ведут в эту игру.","success");
+    showMessage("terminalMessage","Новая игра создана. QR-ссылки без изменений теперь ведут в эту игру.","success");
   }catch(error){showMessage("newGameMessage","Не удалось создать новую игру: "+error.message,"error");}
   finally{$("newGameBtn").disabled=false;}
 });
