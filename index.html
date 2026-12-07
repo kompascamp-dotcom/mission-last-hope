@@ -463,20 +463,37 @@ function renderTimer(){
 
 function listenToTeam(){
   if(unsubscribe)unsubscribe();
+
   unsubscribe=db.collection("teams").doc(currentUser.uid).onSnapshot(snapshot=>{
     if(!snapshot.exists){
       teamData=null;
       showWelcome();
       return;
     }
+
     teamData=snapshot.data();
+
     db.collection("publicTeams").doc(currentUser.uid).set({
       teamName:teamData.teamName||"Без названия"
     },{merge:true}).catch(error=>console.error("Публикация команды:",error));
+
     timerExpiredSaved=false;
     showGame();
+
     clearInterval(timerInterval);
-    if(teamData.startedAt&&!teamData.finished)timerInterval=setInterval(renderTimer,1000);
+    if(teamData.startedAt&&!teamData.finished){
+      timerInterval=setInterval(renderTimer,1000);
+    }
+
+    // Автоматически открываем точку из адреса страницы
+    const params=new URLSearchParams(window.location.search);
+    const pointNumber=parseInt(params.get("point"),10);
+
+    if(pointNumber>=1&&pointNumber<=6){
+      if(activePointNumber!==pointNumber){
+        openPoint(pointNumber);
+      }
+    }
   },error=>{
     console.error(error);
     showMessage("welcomeMessage","Не удалось загрузить данные команды. Проверьте подключение и настройки Firestore.","error");
