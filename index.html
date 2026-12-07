@@ -208,7 +208,19 @@ footer{text-align:center;color:#657b94;font-size:11px;margin-top:35px;line-heigh
     </div>
 
     <div class="panel terminal-panel">
-      <div class="tag">ФИНАЛЬНЫЙ ПРОТОКОЛ № 006</div>
+      <div id="hostLoginArea">
+        <div class="tag">УПРАВЛЕНИЕ ИГРОЙ · ТОЛЬКО ВЕДУЩИЙ</div>
+        <p class="description">Войдите с аккаунтом ведущего, чтобы открыть терминал и начать новую игру.</p>
+        <label for="hostEmail">Электронная почта</label><input id="hostEmail" type="email" autocomplete="username" value="Juraklebanski@gmail.com">
+        <label for="hostPassword">Пароль</label><input id="hostPassword" type="password" autocomplete="current-password">
+        <button class="primary" id="hostSignInBtn">ВОЙТИ КАК ВЕДУЩИЙ</button>
+        <div id="hostLoginMessage"></div>
+      </div>
+      <div id="hostControls" class="hidden">
+        <div class="tag">ВЕДУЩИЙ АВТОРИЗОВАН</div>
+        <button class="secondary" id="newGameBtn">НОВАЯ ИГРА</button>
+        <div id="newGameMessage"></div>
+        <div class="tag" style="margin-top:24px">ФИНАЛЬНЫЙ ПРОТОКОЛ № 006</div>
       <h2 style="margin-top:12px">Идентификация команды</h2>
       <p class="description">Выберите свою команду из списка зарегистрированных агентов.</p>
       <label for="teamSelect">Ваша команда</label>
@@ -243,6 +255,7 @@ footer{text-align:center;color:#657b94;font-size:11px;margin-top:35px;line-heigh
         </div>
         <button class="primary" id="openFinaleBtn" disabled>ОТКРЫТЬ ФИНАЛ →</button>
         <p class="small" id="hostHint">Кнопка станет доступна, когда все команды завершат эксперимент.</p>
+      </div>
       </div>
     </div>
   </section>
@@ -288,6 +301,8 @@ const isTerminal=new URLSearchParams(location.search).get("terminal")==="1";
 const requestedPoint=Number(new URLSearchParams(location.search).get("point"));
 
 let currentUser=null;
+const ADMIN_UID="1b0iawWVHcYTfinLJNLTH4jkppJ3";
+let currentSessionId=null;
 let teamData=null;
 let timerInterval=null;
 let unsubscribe=null;
@@ -453,7 +468,7 @@ function renderTimer(){
     $("startBtn").classList.add("hidden");
     if(!teamData.finished&&!timerExpiredSaved){
       timerExpiredSaved=true;
-      db.collection("teams").doc(currentUser.uid).update({finished:true}).catch(console.error);
+      sessionRef().collection("teams").doc(currentUser.uid).update({finished:true}).catch(console.error);
     }
   }else{
     $("timerStatus").textContent="МИССИЯ АКТИВНА";
@@ -464,7 +479,7 @@ function renderTimer(){
 function listenToTeam(){
   if(unsubscribe)unsubscribe();
 
-  unsubscribe=db.collection("teams").doc(currentUser.uid).onSnapshot(snapshot=>{
+  unsubscribe=sessionRef().collection("teams").doc(currentUser.uid).onSnapshot(snapshot=>{
     if(!snapshot.exists){
       teamData=null;
       showWelcome();
@@ -472,10 +487,6 @@ function listenToTeam(){
     }
 
     teamData=snapshot.data();
-
-    db.collection("publicTeams").doc(currentUser.uid).set({
-      teamName:teamData.teamName||"Без названия"
-    },{merge:true}).catch(error=>console.error("Публикация команды:",error));
 
     timerExpiredSaved=false;
     showGame();
@@ -596,7 +607,7 @@ async function checkPointAnswer(point,answerIndex){
   renderPointState();
 
   try{
-    const teamRef=db.collection("teams").doc(currentUser.uid);
+    const teamRef=sessionRef().collection("teams").doc(currentUser.uid);
     await db.runTransaction(async transaction=>{
       const snapshot=await transaction.get(teamRef);
       if(!snapshot.exists)throw new Error("Команда не найдена.");
@@ -657,7 +668,7 @@ $("registerForm").addEventListener("submit",async event=>{
   $("registerBtn").disabled=true;
   $("registerBtn").textContent="РЕГИСТРАЦИЯ...";
   try{
-    const docRef=db.collection("teams").doc(currentUser.uid);
+    const docRef=sessionRef().collection("teams").doc(currentUser.uid);
     const existing=await docRef.get();
     if(existing.exists){
       showMessage("welcomeMessage","На этом телефоне уже зарегистрирована команда.","error");
@@ -666,11 +677,11 @@ $("registerForm").addEventListener("submit",async event=>{
     }
     const batch=db.batch();
     batch.set(docRef,{
-      teamName,members,
+      teamName,members,sessionId:currentSessionId,
       registeredAt:firebase.firestore.FieldValue.serverTimestamp(),
       startedAt:null,finished:false,ingredients:[]
     });
-    batch.set(db.collection("publicTeams").doc(currentUser.uid),{teamName});
+    batch.set(sessionRef().collection("publicTeams").doc(currentUser.uid),{teamName,sessionId:currentSessionId});
     await batch.commit();
     showMessage("welcomeMessage","Команда успешно зарегистрирована!","success");
     listenToTeam();
@@ -688,7 +699,7 @@ $("startBtn").addEventListener("click",async()=>{
   $("startBtn").disabled=true;
   $("startBtn").textContent="ЗАПУСК...";
   try{
-    await db.collection("teams").doc(currentUser.uid).update({startedAt:Date.now()});
+    await sessionRef().collection("teams").doc(currentUser.uid).update({startedAt:Date.now()});
   }catch(error){
     console.error(error);
     alert("Не удалось запустить миссию: "+error.message);
@@ -861,6 +872,7 @@ function showSelectedTeam(){
 $("teamSelect").addEventListener("change",showSelectedTeam);
 
 $("experimentBtn").addEventListener("click",async()=>{
+  if(!isAdmin()){showMessage("terminalMessage","Требуется вход ведущего.","error");return;}
   const teamId=$("teamSelect").value;
   const team=terminalTeams.find(item=>item.id===teamId);
   if(!teamId||!team||submitting)return;
@@ -873,7 +885,7 @@ $("experimentBtn").addEventListener("click",async()=>{
   $("experimentBtn").disabled=true;
   $("experimentBtn").textContent="АНАЛИЗ КОМПОНЕНТОВ...";
   try{
-    await db.collection("finalAttempts").doc(teamId).set({
+    await sessionRef().collection("finalAttempts").doc(teamId).set({
       teamId,teamName:team.teamName,order:currentOrder.slice(),
       failed:true,submittedAt:firebase.firestore.FieldValue.serverTimestamp()
     });
@@ -972,12 +984,12 @@ function renderFinaleScene(stage){
 }
 
 async function advanceFinale(){
-  if(!finaleData||!finaleData.open)return;
+  if(!isAdmin()||!finaleData||!finaleData.open)return;
   const nextStage=Math.min(currentFinaleStage+1,FINALE_SCENES.length-1);
   if(nextStage===currentFinaleStage)return;
   $("finaleNextBtn").disabled=true;
   try{
-    await db.collection("missionControl").doc("finale").update({stage:nextStage});
+    await sessionRef().collection("control").doc("finale").update({stage:nextStage});
   }catch(error){
     console.error(error);
     alert("Не удалось переключить финальную сцену: "+error.message);
@@ -989,6 +1001,7 @@ async function advanceFinale(){
 $("finaleNextBtn").addEventListener("click",advanceFinale);
 
 $("openFinaleBtn").addEventListener("click",async()=>{
+  if(!isAdmin())return;
   const total=terminalTeams.length;
   const completed=terminalTeams.filter(team=>!!finalAttempts[team.id]).length;
   if(total===0||completed!==total){
@@ -998,7 +1011,7 @@ $("openFinaleBtn").addEventListener("click",async()=>{
   $("openFinaleBtn").disabled=true;
   $("openFinaleBtn").textContent="ЗАПУСК ФИНАЛА...";
   try{
-    await db.collection("missionControl").doc("finale").set({
+    await sessionRef().collection("control").doc("finale").set({
       open:true,
       stage:0,
       openedAt:firebase.firestore.FieldValue.serverTimestamp()
@@ -1009,62 +1022,79 @@ $("openFinaleBtn").addEventListener("click",async()=>{
   }
 });
 
-function initializeTerminal(){
-  $("welcome").classList.add("hidden");
-  $("game").classList.add("hidden");
-  $("terminal").classList.remove("hidden");
-  $("terminalMessage").innerHTML='<div class="loading-text">ПОДКЛЮЧЕНИЕ К ЦЕНТРАЛЬНОЙ ЛАБОРАТОРИИ...</div>';
-
-  teamUnsubscribe=db.collection("publicTeams").onSnapshot(snapshot=>{
-    terminalTeams=snapshot.docs.map(doc=>({
-      id:doc.id,teamName:doc.data().teamName||"Без названия"
-    })).sort((a,b)=>a.teamName.localeCompare(b.teamName,"ru"));
-    renderTeamOptions();
-    renderTeamStatuses();
-    $("terminalMessage").innerHTML="";
-    if(terminalTeams.length===0){
-      showMessage("terminalMessage","Пока нет зарегистрированных команд. Ожидаем возвращения агентов.","error");
-    }
-  },error=>{
-    console.error(error);
-    showMessage("terminalMessage","Не удалось загрузить список команд: "+error.message,"error");
-  });
-
-  attemptsUnsubscribe=db.collection("finalAttempts").onSnapshot(snapshot=>{
-    finalAttempts={};
-    snapshot.docs.forEach(doc=>{finalAttempts[doc.id]=doc.data();});
-    renderTeamStatuses();
-    if($("teamSelect").value)showSelectedTeam();
-  },error=>{
-    console.error(error);
-    showMessage("terminalMessage","Не удалось загрузить статусы экспериментов: "+error.message,"error");
-  });
-
-  finaleUnsubscribe=db.collection("missionControl").doc("finale").onSnapshot(snapshot=>{
-    finaleData=snapshot.exists?snapshot.data():null;
-    renderTeamStatuses();
-    if(finaleData&&finaleData.open){
-      renderFinaleScene(Number.isInteger(finaleData.stage)?finaleData.stage:0);
-    }
-  },error=>{
-    console.error(error);
-    showMessage("terminalMessage","Не удалось загрузить состояние финала: "+error.message,"error");
-  });
+function sessionRef(){
+  if(!currentSessionId)throw new Error("Активная игра не найдена.");
+  return db.collection("gameSessions").doc(currentSessionId);
 }
-
+function isAdmin(){return !!currentUser&&currentUser.uid===ADMIN_UID&&!currentUser.isAnonymous;}
+async function loadCurrentSession(){
+  const snap=await db.collection("gameControl").doc("current").get();
+  if(!snap.exists||!snap.data().sessionId)throw new Error("Игра ещё не создана. Ведущий должен нажать «НОВАЯ ИГРА» в терминале.");
+  currentSessionId=snap.data().sessionId;
+}
+function initializeTerminal(){
+  if(!isAdmin())return;
+  $("hostLoginArea").classList.add("hidden");
+  $("hostControls").classList.remove("hidden");
+  if(!currentSessionId){$("terminalMessage").innerHTML="";showMessage("terminalMessage","Активной игры пока нет. Нажмите «НОВАЯ ИГРА».","info");return;}
+  $("terminalMessage").innerHTML='<div class="loading-text">ПОДКЛЮЧЕНИЕ К ЦЕНТРАЛЬНОЙ ЛАБОРАТОРИИ...</div>';
+  teamUnsubscribe=sessionRef().collection("publicTeams").onSnapshot(snapshot=>{
+    terminalTeams=snapshot.docs.map(doc=>({id:doc.id,teamName:doc.data().teamName||"Без названия"})).sort((a,b)=>a.teamName.localeCompare(b.teamName,"ru"));
+    renderTeamOptions();renderTeamStatuses();$("terminalMessage").innerHTML="";
+    if(terminalTeams.length===0)showMessage("terminalMessage","Пока нет зарегистрированных команд. Ожидаем возвращения агентов.","error");
+  },error=>showMessage("terminalMessage","Не удалось загрузить список команд: "+error.message,"error"));
+  attemptsUnsubscribe=sessionRef().collection("finalAttempts").onSnapshot(snapshot=>{
+    finalAttempts={};snapshot.docs.forEach(doc=>{finalAttempts[doc.id]=doc.data();});
+    renderTeamStatuses();if($("teamSelect").value)showSelectedTeam();
+  },error=>showMessage("terminalMessage","Не удалось загрузить статусы экспериментов: "+error.message,"error"));
+  finaleUnsubscribe=sessionRef().collection("control").doc("finale").onSnapshot(snapshot=>{
+    finaleData=snapshot.exists?snapshot.data():null;renderTeamStatuses();
+    if(finaleData&&finaleData.open)renderFinaleScene(Number.isInteger(finaleData.stage)?finaleData.stage:0);
+  },error=>showMessage("terminalMessage","Не удалось загрузить состояние финала: "+error.message,"error"));
+}
+$("hostSignInBtn").addEventListener("click",async()=>{
+  const email=$("hostEmail").value.trim(),password=$("hostPassword").value;
+  if(!email||!password){showMessage("hostLoginMessage","Введите почту и пароль ведущего.","error");return;}
+  $("hostSignInBtn").disabled=true;
+  try{
+    const result=await auth.signInWithEmailAndPassword(email,password);
+    if(result.user.uid!==ADMIN_UID){await auth.signOut();throw new Error("Этот аккаунт не имеет права управлять игрой.");}
+    currentUser=result.user;
+    try{await loadCurrentSession();}catch(_){currentSessionId=null;}
+    initializeTerminal();
+    showMessage("hostLoginMessage","Вход выполнен.","success");
+  }catch(error){showMessage("hostLoginMessage","Не удалось войти: "+error.message,"error");}
+  finally{$("hostSignInBtn").disabled=false;}
+});
+$("newGameBtn").addEventListener("click",async()=>{
+  if(!isAdmin())return;
+  if(!confirm("Начать новую игру? Команды и финал прошлой игры останутся в архиве и больше не будут отображаться."))return;
+  $("newGameBtn").disabled=true;
+  try{
+    const newRef=db.collection("gameSessions").doc();
+    const batch=db.batch();
+    batch.set(newRef,{createdAt:firebase.firestore.FieldValue.serverTimestamp(),createdBy:currentUser.uid,active:true});
+    batch.set(db.collection("gameControl").doc("current"),{sessionId:newRef.id,changedAt:firebase.firestore.FieldValue.serverTimestamp(),changedBy:currentUser.uid});
+    await batch.commit();
+    [teamUnsubscribe,attemptsUnsubscribe,finaleUnsubscribe].forEach(fn=>{if(fn)fn();});
+    currentSessionId=newRef.id;terminalTeams=[];finalAttempts={};finaleData=null;
+    $("finaleOverlay").classList.add("hidden");initializeTerminal();
+    showMessage("newGameMessage","Новая игра создана. QR-ссылки без изменений теперь ведут в эту игру.","success");
+  }catch(error){showMessage("newGameMessage","Не удалось создать новую игру: "+error.message,"error");}
+  finally{$("newGameBtn").disabled=false;}
+});
 async function initialize(){
   try{
-    const result=await auth.signInAnonymously();
-    currentUser=result.user;
     if(isTerminal){
-      initializeTerminal();
-    }else{
-      listenToTeam();
+      $("welcome").classList.add("hidden");$("game").classList.add("hidden");$("terminal").classList.remove("hidden");
+      return;
     }
+    const result=await auth.signInAnonymously();currentUser=result.user;
+    await loadCurrentSession();listenToTeam();
   }catch(error){
     console.error(error);
-    const target=isTerminal?"terminalMessage":"welcomeMessage";
-    showMessage(target,"Не удалось подключиться к системе: "+error.message,"error");
+    const target=isTerminal?"hostLoginMessage":"welcomeMessage";
+    showMessage(target,error.message||"Не удалось подключиться к системе.","error");
   }
 }
 
