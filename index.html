@@ -27,7 +27,7 @@ body{
   font-family:Arial,sans-serif;
   min-height:100vh;
 }
-button,input{font:inherit}
+button,input,select{font:inherit}
 button{cursor:pointer}
 .container{width:min(920px,92%);margin:auto;padding:28px 0 60px}
 .top{display:flex;justify-content:space-between;align-items:center;gap:12px}
@@ -43,8 +43,8 @@ h1 span{color:var(--blue)}
 .panel h2{margin:0 0 8px;font-size:21px}
 .description{color:var(--muted);font-size:14px;line-height:1.6;margin:0 0 22px}
 label{display:block;color:#c8d8e9;font-size:13px;margin:17px 0 8px}
-input{width:100%;padding:14px;border:1px solid #334b66;background:#091522;color:white;border-radius:10px;outline:none}
-input:focus{border-color:var(--blue)}
+input,select{width:100%;padding:14px;border:1px solid #334b66;background:#091522;color:white;border-radius:10px;outline:none}
+input:focus,select:focus{border-color:var(--blue)}
 .primary{width:100%;padding:15px;border:0;border-radius:10px;background:linear-gradient(90deg,#168fc7,#45c9f3);color:#061321;font-weight:bold;margin-top:22px}
 .primary:hover{filter:brightness(1.1)}
 .primary:disabled{opacity:.5;cursor:wait}
@@ -70,12 +70,73 @@ footer{text-align:center;color:#657b94;font-size:11px;margin-top:35px;line-heigh
 .message{margin-top:15px;padding:12px;border-radius:9px;font-size:13px;line-height:1.5}
 .error{background:#351d29;color:#ffb3b7;border:1px solid #713c48}
 .success{background:#12332f;color:#9be7ca;border:1px solid #398c79}
+
+/* ФИНАЛЬНЫЙ ТЕРМИНАЛ */
+.terminal-hero{text-align:center;padding:45px 10px 28px}
+.terminal-hero h1{font-size:clamp(32px,6vw,58px)}
+.terminal-panel{max-width:760px;margin:auto}
+.terminal-select{font-size:17px;margin-top:10px}
+.ingredient-order{display:grid;gap:10px;margin-top:22px}
+.order-item{
+  display:flex;align-items:center;gap:14px;
+  padding:13px;background:#17263a;border:1px solid #34516e;
+  border-radius:12px;cursor:grab;user-select:none;
+}
+.order-item.dragging{opacity:.35}
+.order-item.over{border-color:var(--blue);background:#203d55}
+.order-number{
+  width:36px;height:36px;display:grid;place-items:center;
+  border-radius:9px;background:#0a1727;color:var(--gold);
+  font-weight:bold;flex-shrink:0;
+}
+.order-symbol{font-size:25px}
+.order-name{font-weight:bold;flex:1}
+.move-buttons{display:flex;gap:5px}
+.move-buttons button{
+  border:1px solid #3c5874;background:#0b1929;color:white;
+  border-radius:7px;padding:8px 11px;font-size:16px
+}
+.terminal-note{
+  padding:14px;margin-top:18px;background:#0a1727;
+  border:1px solid #2c435d;border-radius:10px;
+  color:#a9bdd1;font-size:13px;line-height:1.6
+}
+.result-screen{
+  text-align:center;padding:35px 15px;margin-top:22px;
+  background:radial-gradient(ellipse at center,#3b1724,#120e19 72%);
+  border:1px solid #923e4b;border-radius:16px;
+}
+.result-icon{font-size:58px}
+.result-title{
+  color:#ff555d;font-size:clamp(28px,6vw,52px);
+  font-weight:900;letter-spacing:2px;margin:18px 0;
+  text-shadow:0 0 24px #ff333355;
+}
+.result-text{color:#ffc1c4;line-height:1.7}
+.team-status-list{display:grid;gap:8px;margin-top:15px}
+.team-status{
+  display:flex;justify-content:space-between;gap:12px;
+  padding:12px;background:#0a1727;border:1px solid #263b53;
+  border-radius:9px;font-size:13px
+}
+.status-done{color:#70dfb0}
+.status-wait{color:#e8c77a}
+.terminal-actions{display:flex;gap:10px;flex-wrap:wrap}
+.secondary{
+  padding:13px 17px;border:1px solid #3a5875;
+  background:#14243a;color:white;border-radius:10px
+}
+.secondary:disabled{opacity:.4}
+.loading-text{color:var(--blue);text-align:center;padding:25px}
 @media(max-width:520px){
  .container{padding-top:20px}
  .hero{padding-top:45px}
  .panel{padding:19px}
  .grid{gap:8px}
  .ingredient{padding:14px 5px}
+ .order-item{gap:9px;padding:10px}
+ .order-name{font-size:13px}
+ .move-buttons button{padding:7px 9px}
 }
 </style>
 </head>
@@ -88,6 +149,7 @@ footer{text-align:center;color:#657b94;font-size:11px;margin-top:35px;line-heigh
     <div class="status">● УРОВЕНЬ УГРОЗЫ: КРИТИЧЕСКИЙ</div>
   </div>
 
+  <!-- ОБЫЧНАЯ РЕГИСТРАЦИЯ И ИГРА -->
   <section id="welcome">
     <div class="hero">
       <div class="eyebrow">ЧРЕЗВЫЧАЙНАЯ МИРОВАЯ МИССИЯ</div>
@@ -111,12 +173,10 @@ footer{text-align:center;color:#657b94;font-size:11px;margin-top:35px;line-heigh
 
       <form id="registerForm">
         <label for="team">Название команды</label>
-        <input id="team" maxlength="30"
-          placeholder="Например: Мстители" required>
+        <input id="team" maxlength="30" placeholder="Например: Мстители" required>
 
         <label for="members">Имена участников</label>
-        <input id="members" maxlength="200"
-          placeholder="Иван, Мария, Алексей">
+        <input id="members" maxlength="200" placeholder="Иван, Мария, Алексей">
 
         <button class="primary" id="registerBtn" type="submit">
           НАЧАТЬ МИССИЮ →
@@ -124,7 +184,6 @@ footer{text-align:center;color:#657b94;font-size:11px;margin-top:35px;line-heigh
       </form>
 
       <div id="welcomeMessage"></div>
-
       <p class="small">
         Используйте один телефон на команду. Не закрывайте страницу
         во время миссии.
@@ -134,7 +193,6 @@ footer{text-align:center;color:#657b94;font-size:11px;margin-top:35px;line-heigh
 
   <section id="game" class="hidden">
     <div class="panel">
-
       <div class="dashboard-head">
         <div>
           <div class="tag">ЗАРЕГИСТРИРОВАННАЯ КОМАНДА</div>
@@ -147,10 +205,7 @@ footer{text-align:center;color:#657b94;font-size:11px;margin-top:35px;line-heigh
         <div class="timer-label">ВРЕМЯ ДО ЗАВЕРШЕНИЯ МИССИИ</div>
         <div class="timer" id="timer">80:00</div>
         <div class="small" id="timerStatus">Миссия ещё не запущена</div>
-
-        <button class="primary" id="startBtn">
-          ЗАПУСТИТЬ МИССИЮ
-        </button>
+        <button class="primary" id="startBtn">ЗАПУСТИТЬ МИССИЮ</button>
       </div>
 
       <h2 class="section-title">База найденных компонентов</h2>
@@ -163,10 +218,7 @@ footer{text-align:center;color:#657b94;font-size:11px;margin-top:35px;line-heigh
         <span class="small">Прогресс поиска</span>
         <strong id="progressText">0 / 6</strong>
       </div>
-
-      <div class="progress-line">
-        <div class="progress-fill" id="progressFill"></div>
-      </div>
+      <div class="progress-line"><div class="progress-fill" id="progressFill"></div></div>
 
       <div class="grid" id="ingredients">
         <div class="ingredient"><div class="number">ТОЧКА 01</div><div class="symbol">🔒</div><div class="name">Не обнаружен</div></div>
@@ -184,14 +236,78 @@ footer{text-align:center;color:#657b94;font-size:11px;margin-top:35px;line-heigh
     </div>
   </section>
 
+  <!-- ФИНАЛЬНЫЙ ТЕРМИНАЛ -->
+  <section id="terminal" class="hidden">
+    <div class="terminal-hero">
+      <div class="eyebrow">СЕКРЕТНЫЙ ОБЪЕКТ · ДОСТУП ОГРАНИЧЕН</div>
+      <h1>ЦЕНТРАЛЬНАЯ<br><span>ЛАБОРАТОРИЯ</span></h1>
+      <p class="subtitle">
+        Все шесть компонентов доставлены. Осталось собрать вакцину
+        и определить правильную последовательность активации.
+      </p>
+    </div>
+
+    <div class="panel terminal-panel">
+      <div class="tag">ФИНАЛЬНЫЙ ПРОТОКОЛ № 006</div>
+      <h2 style="margin-top:12px">Идентификация команды</h2>
+      <p class="description">
+        Выберите свою команду из списка зарегистрированных агентов.
+      </p>
+
+      <label for="teamSelect">Ваша команда</label>
+      <select id="teamSelect" class="terminal-select">
+        <option value="">Загрузка списка команд...</option>
+      </select>
+
+      <div id="terminalMessage"></div>
+
+      <div id="assemblyArea" class="hidden">
+        <h2 class="section-title">Сборка вакцины</h2>
+        <p class="description">
+          Расставьте шесть компонентов в предполагаемой правильной
+          последовательности. Перетаскивайте карточки или используйте
+          стрелки справа.
+        </p>
+
+        <div class="ingredient-order" id="ingredientOrder"></div>
+
+        <div class="terminal-note">
+          ВНИМАНИЕ: После запуска экспериментальной процедуры
+          изменить последовательность будет невозможно.
+        </div>
+
+        <button class="primary" id="experimentBtn">
+          ЗАПУСТИТЬ ЭКСПЕРИМЕНТ →
+        </button>
+      </div>
+
+      <div id="resultScreen" class="result-screen hidden">
+        <div class="result-icon">⚠️</div>
+        <div class="result-title">ЭКСПЕРИМЕНТ<br>ПРОВАЛЕН</div>
+        <p class="result-text">
+          КРИТИЧЕСКАЯ ОШИБКА.<br>
+          Последовательность компонентов не привела к созданию вакцины.<br>
+          Система не смогла остановить распространение вируса.
+        </p>
+        <div class="small" id="resultTeam"></div>
+      </div>
+
+      <div id="teamListArea" class="hidden">
+        <h2 class="section-title">Статус команд</h2>
+        <p class="description">
+          Отслеживание прохождения финального протокола.
+        </p>
+        <div class="team-status-list" id="teamStatusList"></div>
+      </div>
+    </div>
+  </section>
+
   <footer>
     МИССИЯ: ПОСЛЕДНЯЯ НАДЕЖДА<br>
     СЕКРЕТНЫЙ ПРОЕКТ · РОЖДЕСТВЕНСКАЯ ИГРА
   </footer>
-
 </div>
 
-<!-- Firebase -->
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
@@ -210,15 +326,27 @@ firebase.initializeApp(firebaseConfig);
 
 const auth = firebase.auth();
 const db = firebase.firestore();
-
 const $ = id => document.getElementById(id);
 const GAME_DURATION = 80 * 60 * 1000;
+
+const isTerminal = new URLSearchParams(location.search).get("terminal") === "1";
 
 let currentUser = null;
 let teamData = null;
 let timerInterval = null;
 let unsubscribe = null;
+let teamUnsubscribe = null;
+let attemptsUnsubscribe = null;
 let timerExpiredSaved = false;
+
+const COMPONENTS = [
+  {id:"stabilizer", name:"Стабилизатор", symbol:"⚗️"},
+  {id:"antigen", name:"Антиген", symbol:"🧬"},
+  {id:"genetic", name:"Генетический код", symbol:"🧫"},
+  {id:"catalyst", name:"Катализатор", symbol:"🔬"},
+  {id:"immune", name:"Иммунный модуль", symbol:"🛡️"},
+  {id:"activator", name:"Активатор", symbol:"⚡"}
+];
 
 function showMessage(elementId, message, type) {
   $(elementId).innerHTML = "";
@@ -231,13 +359,10 @@ function showMessage(elementId, message, type) {
 function showGame() {
   $("welcome").classList.add("hidden");
   $("game").classList.remove("hidden");
-
   if (!teamData) return;
 
   $("teamTitle").textContent = teamData.teamName || "";
-  $("memberTitle").textContent =
-    teamData.members || "Состав команды не указан";
-
+  $("memberTitle").textContent = teamData.members || "Состав команды не указан";
   renderProgress();
   renderTimer();
 }
@@ -248,12 +373,8 @@ function showWelcome() {
 }
 
 function renderProgress() {
-  const ingredients = Array.isArray(teamData.ingredients)
-    ? teamData.ingredients
-    : [];
-
+  const ingredients = Array.isArray(teamData.ingredients) ? teamData.ingredients : [];
   const count = ingredients.length;
-
   $("progressText").textContent = count + " / 6";
   $("progressFill").style.width = (count / 6 * 100) + "%";
 }
@@ -268,11 +389,7 @@ function renderTimer() {
     return;
   }
 
-  const remaining = Math.max(
-    0,
-    GAME_DURATION - (Date.now() - teamData.startedAt)
-  );
-
+  const remaining = Math.max(0, GAME_DURATION - (Date.now() - teamData.startedAt));
   const minutes = Math.floor(remaining / 60000);
   const seconds = Math.floor((remaining % 60000) / 1000);
 
@@ -286,11 +403,8 @@ function renderTimer() {
 
     if (!teamData.finished && !timerExpiredSaved) {
       timerExpiredSaved = true;
-      db.collection("teams").doc(currentUser.uid).update({
-        finished: true
-      }).catch(error => {
-        console.error("Не удалось сохранить окончание:", error);
-      });
+      db.collection("teams").doc(currentUser.uid).update({finished:true})
+        .catch(error => console.error(error));
     }
   } else {
     $("timerStatus").textContent = "МИССИЯ АКТИВНА";
@@ -301,8 +415,7 @@ function renderTimer() {
 function listenToTeam() {
   if (unsubscribe) unsubscribe();
 
-  unsubscribe = db.collection("teams")
-    .doc(currentUser.uid)
+  unsubscribe = db.collection("teams").doc(currentUser.uid)
     .onSnapshot(snapshot => {
       if (!snapshot.exists) {
         teamData = null;
@@ -311,8 +424,15 @@ function listenToTeam() {
       }
 
       teamData = snapshot.data();
-      timerExpiredSaved = false;
 
+      // Публикуем только название команды для финального списка.
+      db.collection("publicTeams").doc(currentUser.uid).set({
+        teamName: teamData.teamName || "Без названия"
+      }, {merge:true}).catch(error => {
+        console.error("Не удалось обновить публичный список:", error);
+      });
+
+      timerExpiredSaved = false;
       showGame();
 
       clearInterval(timerInterval);
@@ -321,11 +441,9 @@ function listenToTeam() {
       }
     }, error => {
       console.error(error);
-      showMessage(
-        "welcomeMessage",
+      showMessage("welcomeMessage",
         "Не удалось загрузить данные команды. Проверьте подключение и настройки Firestore.",
-        "error"
-      );
+        "error");
     });
 }
 
@@ -333,13 +451,12 @@ $("registerForm").addEventListener("submit", async event => {
   event.preventDefault();
 
   if (!currentUser) {
-    showMessage("welcomeMessage", "Подключаемся к системе. Попробуйте ещё раз через несколько секунд.", "error");
+    showMessage("welcomeMessage","Подключаемся к системе. Попробуйте ещё раз через несколько секунд.","error");
     return;
   }
 
   const teamName = $("team").value.trim();
   const members = $("members").value.trim();
-
   if (!teamName) return;
 
   $("registerBtn").disabled = true;
@@ -350,30 +467,34 @@ $("registerForm").addEventListener("submit", async event => {
     const existing = await docRef.get();
 
     if (existing.exists) {
-      showMessage("welcomeMessage", "На этом телефоне уже зарегистрирована команда.", "error");
+      showMessage("welcomeMessage","На этом телефоне уже зарегистрирована команда.","error");
       listenToTeam();
       return;
     }
 
-    await docRef.set({
-      teamName: teamName,
-      members: members,
+    const batch = db.batch();
+
+    batch.set(docRef, {
+      teamName,
+      members,
       registeredAt: firebase.firestore.FieldValue.serverTimestamp(),
       startedAt: null,
       finished: false,
       ingredients: []
     });
 
-    showMessage("welcomeMessage", "Команда успешно зарегистрирована!", "success");
+    batch.set(db.collection("publicTeams").doc(currentUser.uid), {
+      teamName
+    });
+
+    await batch.commit();
+
+    showMessage("welcomeMessage","Команда успешно зарегистрирована!","success");
     listenToTeam();
 
   } catch (error) {
     console.error(error);
-    showMessage(
-      "welcomeMessage",
-      "Ошибка регистрации: " + error.message,
-      "error"
-    );
+    showMessage("welcomeMessage","Ошибка регистрации: " + error.message,"error");
   } finally {
     $("registerBtn").disabled = false;
     $("registerBtn").textContent = "НАЧАТЬ МИССИЮ →";
@@ -399,23 +520,297 @@ $("startBtn").addEventListener("click", async () => {
   }
 });
 
+/* ---------------- ФИНАЛЬНЫЙ ТЕРМИНАЛ ---------------- */
+
+let terminalTeams = [];
+let finalAttempts = {};
+let currentOrder = COMPONENTS.map(item => item.id);
+let draggedId = null;
+let submitting = false;
+
+function renderOrder() {
+  const container = $("ingredientOrder");
+  container.innerHTML = "";
+
+  currentOrder.forEach((id, index) => {
+    const item = COMPONENTS.find(component => component.id === id);
+    const card = document.createElement("div");
+    card.className = "order-item";
+    card.draggable = true;
+    card.dataset.id = id;
+
+    const number = document.createElement("div");
+    number.className = "order-number";
+    number.textContent = String(index + 1).padStart(2, "0");
+
+    const symbol = document.createElement("div");
+    symbol.className = "order-symbol";
+    symbol.textContent = item.symbol;
+
+    const name = document.createElement("div");
+    name.className = "order-name";
+    name.textContent = item.name;
+
+    const controls = document.createElement("div");
+    controls.className = "move-buttons";
+
+    const up = document.createElement("button");
+    up.type = "button";
+    up.textContent = "↑";
+    up.title = "Переместить вверх";
+    up.disabled = index === 0;
+    up.addEventListener("click", () => moveItem(index, -1));
+
+    const down = document.createElement("button");
+    down.type = "button";
+    down.textContent = "↓";
+    down.title = "Переместить вниз";
+    down.disabled = index === currentOrder.length - 1;
+    down.addEventListener("click", () => moveItem(index, 1));
+
+    controls.append(up, down);
+    card.append(number, symbol, name, controls);
+
+    card.addEventListener("dragstart", () => {
+      draggedId = id;
+      card.classList.add("dragging");
+    });
+
+    card.addEventListener("dragend", () => {
+      draggedId = null;
+      card.classList.remove("dragging");
+      document.querySelectorAll(".order-item").forEach(el => el.classList.remove("over"));
+    });
+
+    card.addEventListener("dragover", event => {
+      event.preventDefault();
+      card.classList.add("over");
+    });
+
+    card.addEventListener("dragleave", () => card.classList.remove("over"));
+
+    card.addEventListener("drop", event => {
+      event.preventDefault();
+      card.classList.remove("over");
+      if (!draggedId || draggedId === id) return;
+
+      const from = currentOrder.indexOf(draggedId);
+      const to = currentOrder.indexOf(id);
+      currentOrder.splice(from, 1);
+      currentOrder.splice(to, 0, draggedId);
+      renderOrder();
+    });
+
+    container.appendChild(card);
+  });
+}
+
+function moveItem(index, direction) {
+  const target = index + direction;
+  if (target < 0 || target >= currentOrder.length) return;
+
+  [currentOrder[index], currentOrder[target]] =
+    [currentOrder[target], currentOrder[index]];
+
+  renderOrder();
+}
+
+function renderTeamOptions() {
+  const select = $("teamSelect");
+  const previous = select.value;
+
+  select.innerHTML = "";
+  const placeholder = document.createElement("option");
+  placeholder.value = "";
+  placeholder.textContent = "Выберите свою команду...";
+  select.appendChild(placeholder);
+
+  terminalTeams.forEach(team => {
+    const option = document.createElement("option");
+    option.value = team.id;
+    option.textContent = team.teamName;
+    select.appendChild(option);
+  });
+
+  if (terminalTeams.some(team => team.id === previous)) {
+    select.value = previous;
+  }
+}
+
+function renderTeamStatuses() {
+  const area = $("teamListArea");
+  const list = $("teamStatusList");
+  area.classList.remove("hidden");
+  list.innerHTML = "";
+
+  terminalTeams.forEach(team => {
+    const row = document.createElement("div");
+    row.className = "team-status";
+
+    const name = document.createElement("span");
+    name.textContent = team.teamName;
+
+    const status = document.createElement("strong");
+    if (finalAttempts[team.id]) {
+      status.textContent = "ЭКСПЕРИМЕНТ ПРОВАЛЕН";
+      status.className = "status-done";
+    } else {
+      status.textContent = "ОЖИДАЕТ";
+      status.className = "status-wait";
+    }
+
+    row.append(name, status);
+    list.appendChild(row);
+  });
+}
+
+function showSelectedTeam() {
+  const teamId = $("teamSelect").value;
+
+  $("assemblyArea").classList.add("hidden");
+  $("resultScreen").classList.add("hidden");
+  $("terminalMessage").innerHTML = "";
+
+  if (!teamId) return;
+
+  const team = terminalTeams.find(item => item.id === teamId);
+  if (!team) return;
+
+  if (finalAttempts[teamId]) {
+    $("resultTeam").textContent = "Команда: " + team.teamName;
+    $("resultScreen").classList.remove("hidden");
+    showMessage("terminalMessage",
+      "Эта команда уже прошла финальную процедуру. Повторная попытка невозможна.",
+      "error");
+    return;
+  }
+
+  currentOrder = COMPONENTS.map(item => item.id);
+  renderOrder();
+  $("assemblyArea").classList.remove("hidden");
+}
+
+$("teamSelect").addEventListener("change", showSelectedTeam);
+
+$("experimentBtn").addEventListener("click", async () => {
+  const teamId = $("teamSelect").value;
+  const team = terminalTeams.find(item => item.id === teamId);
+
+  if (!teamId || !team || submitting) return;
+
+  if (finalAttempts[teamId]) {
+    showMessage("terminalMessage","Эта команда уже отправила эксперимент.","error");
+    return;
+  }
+
+  if (currentOrder.length !== 6) return;
+
+  submitting = true;
+  $("experimentBtn").disabled = true;
+  $("experimentBtn").textContent = "АНАЛИЗ КОМПОНЕНТОВ...";
+
+  try {
+    await db.collection("finalAttempts").doc(teamId).set({
+      teamId: teamId,
+      teamName: team.teamName,
+      order: currentOrder.slice(),
+      failed: true,
+      submittedAt: firebase.firestore.FieldValue.serverTimestamp()
+    });
+
+    $("assemblyArea").classList.add("hidden");
+    $("resultTeam").textContent = "Команда: " + team.teamName;
+
+    showMessage("terminalMessage",
+      "Все шесть компонентов получены. Система запускает анализ...",
+      "success");
+
+    await new Promise(resolve => setTimeout(resolve, 3500));
+
+    $("terminalMessage").innerHTML = "";
+    $("resultScreen").classList.remove("hidden");
+
+    finalAttempts[teamId] = true;
+    renderTeamStatuses();
+
+  } catch (error) {
+    console.error(error);
+    showMessage("terminalMessage",
+      "Не удалось сохранить результат. Проверьте подключение или убедитесь, что команда ещё не проходила финал. " + error.message,
+      "error");
+  } finally {
+    submitting = false;
+    $("experimentBtn").disabled = false;
+    $("experimentBtn").textContent = "ЗАПУСТИТЬ ЭКСПЕРИМЕНТ →";
+  }
+});
+
+function initializeTerminal() {
+  $("welcome").classList.add("hidden");
+  $("game").classList.add("hidden");
+  $("terminal").classList.remove("hidden");
+
+  $("terminalMessage").innerHTML =
+    '<div class="loading-text">ПОДКЛЮЧЕНИЕ К ЦЕНТРАЛЬНОЙ ЛАБОРАТОРИИ...</div>';
+
+  teamUnsubscribe = db.collection("publicTeams").onSnapshot(snapshot => {
+    terminalTeams = snapshot.docs.map(doc => ({
+      id: doc.id,
+      teamName: doc.data().teamName || "Без названия"
+    })).sort((a,b) => a.teamName.localeCompare(b.teamName, "ru"));
+
+    renderTeamOptions();
+    renderTeamStatuses();
+
+    $("terminalMessage").innerHTML = "";
+    if (terminalTeams.length === 0) {
+      showMessage("terminalMessage",
+        "Пока нет зарегистрированных команд. Ожидаем возвращения агентов.",
+        "error");
+    }
+  }, error => {
+    console.error(error);
+    showMessage("terminalMessage",
+      "Не удалось загрузить список команд: " + error.message,
+      "error");
+  });
+
+  attemptsUnsubscribe = db.collection("finalAttempts").onSnapshot(snapshot => {
+    finalAttempts = {};
+    snapshot.docs.forEach(doc => {
+      finalAttempts[doc.id] = doc.data();
+    });
+    renderTeamStatuses();
+
+    if ($("teamSelect").value) showSelectedTeam();
+  }, error => {
+    console.error(error);
+    showMessage("terminalMessage",
+      "Не удалось загрузить статусы экспериментов: " + error.message,
+      "error");
+  });
+}
+
 async function initialize() {
   try {
     const result = await auth.signInAnonymously();
     currentUser = result.user;
-    listenToTeam();
+
+    if (isTerminal) {
+      initializeTerminal();
+    } else {
+      listenToTeam();
+    }
   } catch (error) {
     console.error(error);
-    showMessage(
-      "welcomeMessage",
+    const target = isTerminal ? "terminalMessage" : "welcomeMessage";
+    showMessage(target,
       "Не удалось подключиться к системе: " + error.message,
-      "error"
-    );
+      "error");
   }
 }
 
 initialize();
 </script>
-
 </body>
 </html>
