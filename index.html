@@ -47,17 +47,36 @@ input:focus,select:focus{border-color:var(--blue)}
 .timer-box{margin:24px 0;padding:22px;text-align:center;background:#091522;border:1px solid #29425d;border-radius:14px}
 .timer{font-size:clamp(42px,10vw,62px);font-weight:bold;letter-spacing:4px;color:var(--gold);font-variant-numeric:tabular-nums}
 .timer-label{font-size:11px;color:var(--muted);letter-spacing:2px;margin-bottom:8px}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:18px}
-.ingredient{padding:18px 10px;text-align:center;background:var(--panel2);border:1px solid var(--border);border-radius:12px;min-height:115px}
-.ingredient .number{font-size:12px;color:var(--muted)}
-.ingredient .symbol{font-size:25px;margin:10px 0}
-.ingredient .name{font-size:12px;color:#c7d7e8}
+.grid{display:grid;grid-template-columns:1fr;gap:9px;margin-top:18px}
+.ingredient{display:flex;align-items:center;gap:14px;padding:13px 15px;text-align:left;background:var(--panel2);border:1px solid var(--border);border-radius:12px;min-height:65px}
+.ingredient .number{font-size:11px;color:var(--muted);width:65px;flex-shrink:0}
+.ingredient .symbol{font-size:23px}
+.ingredient .name{font-size:13px;color:#c7d7e8;flex:1}
+.ingredient .found-label{font-size:11px;color:var(--muted)}
 .ingredient.found{border-color:#398c79;background:#12332f}
 .ingredient.found .symbol{color:#69e0b2}
+.ingredient.found .found-label{color:#69e0b2}
 .progress-line{height:8px;background:#293b50;border-radius:10px;overflow:hidden;margin-top:12px}
 .progress-fill{height:100%;width:0;background:linear-gradient(90deg,#1d9bcf,#65e1b5);transition:width .3s}
 .section-title{margin:28px 0 6px;font-size:18px}
 footer{text-align:center;color:#657b94;font-size:11px;margin-top:35px;line-height:1.8}
+.message{padding:13px;margin-top:14px;border-radius:10px;font-size:13px;line-height:1.6}
+.message.error{background:#351d29;border:1px solid #783e48;color:#ffb3b7}
+.message.success{background:#12332f;border:1px solid #398c79;color:#9be9c9}
+.point-panel{margin-top:24px;padding:22px;background:#0a1727;border:1px solid #34516e;border-radius:14px}
+.point-number{font-size:11px;letter-spacing:3px;color:var(--gold)}
+.point-title{font-size:clamp(23px,5vw,32px);margin:12px 0;color:var(--blue)}
+.point-story{font-size:14px;line-height:1.8;color:#d4dfeb;white-space:pre-line}
+.point-question{font-weight:bold;font-size:16px;line-height:1.6;margin:22px 0 12px}
+.answer-option{display:block;width:100%;text-align:left;padding:14px;margin:9px 0;border:1px solid #34516e;background:#14243a;color:white;border-radius:10px;line-height:1.5}
+.answer-option:hover{border-color:var(--blue);background:#1b344c}
+.answer-option:disabled{opacity:.55;cursor:wait}
+.point-feedback{padding:14px;margin-top:15px;border-radius:10px;font-size:13px;line-height:1.7}
+.point-feedback.success{background:#12332f;border:1px solid #398c79;color:#a6f0d1}
+.point-feedback.error{background:#351d29;border:1px solid #783e48;color:#ffc1c4}
+.point-feedback.info{background:#10263a;border:1px solid #34516e;color:#c7dff2}
+.point-hint{margin-top:15px;padding:13px;background:#17263a;border-radius:10px;color:#e8c77a;font-size:13px;line-height:1.6}
+.point-back{margin-top:18px;padding:12px 16px;border:1px solid #3a5875;background:#14243a;color:white;border-radius:10px}
 .terminal-hero{text-align:center;padding:45px 10px 28px}
 .terminal-hero h1{font-size:clamp(32px,6vw,58px)}
 .terminal-panel{max-width:760px;margin:auto}
@@ -97,7 +116,7 @@ footer{text-align:center;color:#657b94;font-size:11px;margin-top:35px;line-heigh
 .finale-title.red{color:#ff555d;text-shadow:0 0 30px #ff333366}
 .finale-title.blue{color:var(--blue);text-shadow:0 0 30px #49c7ff44}
 .finale-title.gold{color:var(--gold);text-shadow:0 0 30px #e8c77a44}
-.finale-text{max-width:700px;margin:25px auto;color:#d4dfeb;font-size:clamp(17px,3vw,23px);line-height:1.8}
+.finale-text{max-width:700px;margin:25px auto;color:#d4dfeb;font-size:clamp(17px,3vw,23px);line-height:1.8;white-space:pre-line}
 .finale-reference{color:var(--gold);font-size:14px;letter-spacing:2px;margin-top:25px}
 .finale-step{color:#657b94;font-size:11px;letter-spacing:3px;margin-top:30px}
 .finale-button{margin-top:35px;padding:17px 30px;border:1px solid #49c7ff;background:#10263a;color:white;border-radius:10px;font-weight:bold;font-size:15px}
@@ -105,7 +124,7 @@ footer{text-align:center;color:#657b94;font-size:11px;margin-top:35px;line-heigh
 .finale-star{font-size:clamp(65px,15vw,120px);margin:15px}
 @media(max-width:520px){
  .container{padding-top:20px}.hero{padding-top:45px}.panel{padding:19px}
- .grid{gap:8px}.ingredient{padding:14px 5px}
+ .grid{gap:8px}.ingredient{padding:12px 10px}
  .order-item{gap:9px;padding:10px}.order-name{font-size:13px}
  .move-buttons button{padding:7px 9px}
 }
@@ -156,22 +175,28 @@ footer{text-align:center;color:#657b94;font-size:11px;margin-top:35px;line-heigh
         <div class="small" id="timerStatus">Миссия ещё не запущена</div>
         <button class="primary" id="startBtn">ЗАПУСТИТЬ МИССИЮ</button>
       </div>
+
       <h2 class="section-title">База найденных компонентов</h2>
-      <p class="description">В городе спрятаны шесть компонентов. Найдите все шесть и возвращайтесь в штаб.</p>
+      <p class="description">Найдите все шесть компонентов. QR-точки можно проходить в любом порядке.</p>
       <div class="dashboard-head">
         <span class="small">Прогресс поиска</span>
         <strong id="progressText">0 / 6</strong>
       </div>
       <div class="progress-line"><div class="progress-fill" id="progressFill"></div></div>
-      <div class="grid" id="ingredients">
-        <div class="ingredient"><div class="number">ТОЧКА 01</div><div class="symbol">🔒</div><div class="name">Не обнаружен</div></div>
-        <div class="ingredient"><div class="number">ТОЧКА 02</div><div class="symbol">🔒</div><div class="name">Не обнаружен</div></div>
-        <div class="ingredient"><div class="number">ТОЧКА 03</div><div class="symbol">🔒</div><div class="name">Не обнаружен</div></div>
-        <div class="ingredient"><div class="number">ТОЧКА 04</div><div class="symbol">🔒</div><div class="name">Не обнаружен</div></div>
-        <div class="ingredient"><div class="number">ТОЧКА 05</div><div class="symbol">🔒</div><div class="name">Не обнаружен</div></div>
-        <div class="ingredient"><div class="number">ТОЧКА 06</div><div class="symbol">🔒</div><div class="name">Не обнаружен</div></div>
+      <div class="grid" id="ingredients"></div>
+      <div id="returnMessage" class="message success hidden">ВСЕ ШЕСТЬ КОМПОНЕНТОВ СОБРАНЫ! Возвращайтесь в штаб. Финальный протокол ждёт вас.</div>
+
+      <div id="pointPanel" class="point-panel hidden">
+        <div class="point-number" id="pointNumber"></div>
+        <h2 class="point-title" id="pointTitle"></h2>
+        <div class="point-story" id="pointStory"></div>
+        <div id="pointHint" class="point-hint hidden"></div>
+        <div class="point-question" id="pointQuestion"></div>
+        <div id="pointAnswers"></div>
+        <div id="pointFeedback"></div>
+        <button class="point-back" id="backToDashboard">← ВЕРНУТЬСЯ К СПИСКУ КОМПОНЕНТОВ</button>
       </div>
-      <p class="small">Компоненты будут открываться после сканирования QR-кодов. Система проверки QR будет подключена на следующем этапе.</p>
+      <p class="small">Ваш прогресс автоматически сохраняется. Используйте один телефон на команду.</p>
     </div>
   </section>
 
@@ -211,13 +236,11 @@ footer{text-align:center;color:#657b94;font-size:11px;margin-top:35px;line-heigh
         <h2 class="section-title">Статус команд</h2>
         <p class="description">Отслеживание прохождения финального протокола.</p>
         <div class="team-status-list" id="teamStatusList"></div>
-
         <div class="final-progress">
           <div class="tag">ГОТОВНОСТЬ К ФИНАЛЬНОМУ ПРОТОКОЛУ</div>
           <div class="final-count" id="finalCount">0 / 0</div>
           <div class="final-hint" id="finalHint">Ожидаем возвращения команд.</div>
         </div>
-
         <button class="primary" id="openFinaleBtn" disabled>ОТКРЫТЬ ФИНАЛ →</button>
         <p class="small" id="hostHint">Кнопка станет доступна, когда все команды завершат эксперимент.</p>
       </div>
@@ -230,7 +253,6 @@ footer{text-align:center;color:#657b94;font-size:11px;margin-top:35px;line-heigh
   </footer>
 </div>
 
-<!-- ОБЩАЯ ФИНАЛЬНАЯ СЦЕНА -->
 <div id="finaleOverlay" class="hidden">
   <div class="finale-content">
     <div class="finale-eyebrow" id="finaleEyebrow">СЕКРЕТНЫЙ ПРОТОКОЛ · ФИНАЛ</div>
@@ -258,28 +280,101 @@ const firebaseConfig = {
 };
 
 firebase.initializeApp(firebaseConfig);
-const auth = firebase.auth();
-const db = firebase.firestore();
-const $ = id => document.getElementById(id);
-const GAME_DURATION = 80 * 60 * 1000;
-const isTerminal = new URLSearchParams(location.search).get("terminal") === "1";
+const auth=firebase.auth();
+const db=firebase.firestore();
+const $=id=>document.getElementById(id);
+const GAME_DURATION=80*60*1000;
+const isTerminal=new URLSearchParams(location.search).get("terminal")==="1";
+const requestedPoint=Number(new URLSearchParams(location.search).get("point"));
 
-let currentUser = null;
-let teamData = null;
-let timerInterval = null;
-let unsubscribe = null;
-let teamUnsubscribe = null;
-let attemptsUnsubscribe = null;
-let finaleUnsubscribe = null;
-let timerExpiredSaved = false;
+let currentUser=null;
+let teamData=null;
+let timerInterval=null;
+let unsubscribe=null;
+let teamUnsubscribe=null;
+let attemptsUnsubscribe=null;
+let finaleUnsubscribe=null;
+let timerExpiredSaved=false;
+let activePointNumber=null;
+let pointFeedbackState=null;
+let checkingAnswer=false;
 
-const COMPONENTS = [
+const COMPONENTS=[
   {id:"stabilizer",name:"Стабилизатор",symbol:"⚗️"},
   {id:"antigen",name:"Антиген",symbol:"🧬"},
   {id:"genetic",name:"Генетический код",symbol:"🧫"},
   {id:"catalyst",name:"Катализатор",symbol:"🔬"},
   {id:"immune",name:"Иммунный модуль",symbol:"🛡️"},
   {id:"activator",name:"Активатор",symbol:"⚡"}
+];
+
+const POINTS=[
+{
+  number:1,
+  component:"stabilizer",
+  title:"ИСТОЧНИК ЗАРАЖЕНИЯ",
+  story:"Первый сигнал тревоги поступил из исследовательского центра. Учёные обнаружили неизвестный вирус, который быстро распространяется между людьми.\\n\\nВ архиве лаборатории сохранилась запись: любая вакцина должна быть безопасной и устойчивой. Прежде чем исследовать вирус, необходимо подготовить основу, которая поможет сохранить стабильность будущего препарата.\\n\\nВ лаборатории такой компонент называют стабилизатором. Он помогает поддерживать свойства препарата во время хранения и использования.",
+  question:"Какую задачу выполняет стабилизатор в составе лекарственного препарата?",
+  answers:["Помогает сохранять стабильность свойств препарата","Создаёт вирус и ускоряет его распространение","Заменяет иммунную систему человека","Полностью уничтожает все бактерии в организме"],
+  correct:0,
+  hint:"Подумайте о слове «стабильность». Компонент помогает препарату сохранять свои свойства.",
+  explanation:"Верно! Стабильность важна для лекарственных препаратов: она помогает сохранять их качество и свойства. Первый компонент получен — СТАБИЛИЗАТОР."
+},
+{
+  number:2,
+  component:"antigen",
+  title:"СЕКРЕТНЫЙ АРХИВ",
+  story:"В секретном архиве обнаружены образцы неизвестного возбудителя. Учёные пытаются понять, как иммунная система распознаёт опасность.\\n\\nНа поверхности вирусов и бактерий могут находиться особые молекулы. Иммунная система способна распознавать их как чужеродные и запускать защитный ответ.\\n\\nТакие вещества или структуры называют антигенами. Именно их изучение помогает исследователям понять, на что должна реагировать иммунная система.",
+  question:"Что такое антиген?",
+  answers:["Вещество, которое всегда уничтожает вирус","Структура или вещество, распознаваемое иммунной системой","Орган, который производит кровь","Особый вид антибиотика"],
+  correct:1,
+  hint:"Антиген — это то, что иммунная система может распознать и на что способна отреагировать.",
+  explanation:"Правильно! Антиген — это структура или вещество, которое может распознаваться иммунной системой и вызывать иммунный ответ. Второй компонент получен — АНТИГЕН."
+},
+{
+  number:3,
+  component:"genetic",
+  title:"ГЕНЕТИЧЕСКИЙ КОД",
+  story:"В следующем помещении исследователи нашли повреждённую запись генетического материала вируса. Чтобы понять его устройство, необходимо изучить информацию, которая содержится внутри вирусной частицы.\\n\\nГенетический материал хранит инструкции, необходимые для воспроизведения вируса. У разных вирусов он может быть представлен ДНК или РНК.\\n\\nУчёные называют эту информацию генетическим кодом. Без понимания генетического материала невозможно полноценно изучить особенности возбудителя.",
+  question:"Какой тип генетического материала может содержаться у вирусов?",
+  answers:["Только белок","Только углеводы","ДНК или РНК","Только минеральные соли"],
+  correct:2,
+  hint:"У вирусов генетический материал бывает двух основных типов. Вспомните названия ДНК и РНК.",
+  explanation:"Верно! Генетический материал вирусов представлен ДНК или РНК. Он содержит информацию, необходимую для воспроизведения вируса. Третий компонент получен — ГЕНЕТИЧЕСКИЙ КОД."
+},
+{
+  number:4,
+  component:"catalyst",
+  title:"КРИТИЧЕСКАЯ ЗОНА",
+  story:"Команда добралась до критической зоны. Здесь находятся записи о химических реакциях, которые происходят в живых клетках.\\n\\nИсследователи обнаружили, что многие реакции в организме протекают благодаря специальным веществам — катализаторам. В живых организмах эту роль часто выполняют ферменты.\\n\\nКатализатор ускоряет химическую реакцию, но сам при этом не расходуется в качестве обычного исходного вещества реакции.",
+  question:"Какую роль выполняет катализатор в химической реакции?",
+  answers:["Навсегда останавливает все реакции","Ускоряет реакцию, сам не расходуясь как обычный реагент","Превращает любой вирус в бактерию","Всегда повышает температуру организма"],
+  correct:1,
+  hint:"Катализатор помогает реакции идти быстрее, но сам не является обычным расходуемым реагентом.",
+  explanation:"Правильно! Катализаторы ускоряют химические реакции, не расходуясь в них как обычные исходные вещества. Четвёртый компонент получен — КАТАЛИЗАТОР."
+},
+{
+  number:5,
+  component:"immune",
+  title:"ПОСЛЕДНИЙ ЭКСПЕРИМЕНТ",
+  story:"В последнем экспериментальном блоке учёные изучали защитные механизмы человеческого организма. Они обнаружили, что иммунная система — это сложная сеть клеток, тканей и органов.\\n\\nОна распознаёт многие угрозы, помогает бороться с инфекциями и формирует иммунную память. Благодаря этому организм может быстрее реагировать на некоторые возбудители при повторной встрече.\\n\\nНо иммунная система не является одной отдельной деталью. Это целая система защиты.",
+  question:"Что лучше всего описывает работу иммунной системы?",
+  answers:["Она защищает организм и помогает распознавать угрозы","Она отвечает только за переваривание пищи","Она производит исключительно кислород","Она полностью заменяет работу всех органов"],
+  correct:0,
+  hint:"Иммунная система — это защита организма от инфекций и других чужеродных угроз.",
+  explanation:"Верно! Иммунная система помогает распознавать угрозы, бороться с инфекциями и формировать иммунную память. Пятый компонент получен — ИММУННЫЙ МОДУЛЬ."
+},
+{
+  number:6,
+  component:"activator",
+  title:"ПОСЛЕДНИЙ ШАНС",
+  story:"Вы добрались до последней точки. В архиве обнаружен финальный протокол запуска. Все предыдущие компоненты собраны, но для работы любой сложной системы необходим механизм, который запускает её действие.\\n\\nВ научных и технических системах слово «активатор» может обозначать вещество или элемент, который способствует запуску или усилению определённого процесса. Его конкретная роль зависит от самой системы.\\n\\nПоследний компонент найден. Теперь команде предстоит вернуться в центральную лабораторию и проверить, удастся ли собрать вакцину.",
+  question:"Что обычно означает слово «активатор»?",
+  answers:["Элемент, который помогает запустить или усилить определённый процесс","Вещество, которое всегда замораживает любую реакцию","Орган, отвечающий за дыхание","Материал, который не взаимодействует ни с чем"],
+  correct:0,
+  hint:"Вспомните слово «активировать» — привести что-то в действие.",
+  explanation:"Отлично! Активатор помогает запустить или усилить определённый процесс. Шестой компонент получен — АКТИВАТОР. Все компоненты собраны. Возвращайтесь в штаб!"
+}
 ];
 
 function showMessage(elementId,message,type){
@@ -298,6 +393,7 @@ function showGame(){
   $("memberTitle").textContent=teamData.members||"Состав команды не указан";
   renderProgress();
   renderTimer();
+  renderPointState();
 }
 
 function showWelcome(){
@@ -307,9 +403,37 @@ function showWelcome(){
 
 function renderProgress(){
   const ingredients=Array.isArray(teamData.ingredients)?teamData.ingredients:[];
-  const count=ingredients.length;
+  const count=COMPONENTS.filter(item=>ingredients.includes(item.id)).length;
   $("progressText").textContent=count+" / 6";
   $("progressFill").style.width=(count/6*100)+"%";
+
+  $("ingredients").innerHTML="";
+  COMPONENTS.forEach((item,index)=>{
+    const found=ingredients.includes(item.id);
+    const card=document.createElement("div");
+    card.className="ingredient"+(found?" found":"");
+
+    const number=document.createElement("div");
+    number.className="number";
+    number.textContent="ТОЧКА "+String(index+1).padStart(2,"0");
+
+    const symbol=document.createElement("div");
+    symbol.className="symbol";
+    symbol.textContent=found?item.symbol:"🔒";
+
+    const name=document.createElement("div");
+    name.className="name";
+    name.textContent=found?item.name:"Не обнаружен";
+
+    const status=document.createElement("div");
+    status.className="found-label";
+    status.textContent=found?"НАЙДЕН":"ОЖИДАЕТ";
+
+    card.append(number,symbol,name,status);
+    $("ingredients").appendChild(card);
+  });
+
+  $("returnMessage").classList.toggle("hidden",count!==6);
 }
 
 function renderTimer(){
@@ -358,6 +482,151 @@ function listenToTeam(){
     showMessage("welcomeMessage","Не удалось загрузить данные команды. Проверьте подключение и настройки Firestore.","error");
   });
 }
+
+function renderPointState(){
+  if(!teamData||!activePointNumber)return;
+  const point=POINTS.find(item=>item.number===activePointNumber);
+  if(!point)return;
+
+  $("pointPanel").classList.remove("hidden");
+  $("pointNumber").textContent="СЕКРЕТНАЯ ТОЧКА · "+String(point.number).padStart(2,"0");
+  $("pointTitle").textContent=point.title;
+  $("pointStory").textContent=point.story.replace(/\\n/g,"\n");
+  $("pointQuestion").textContent=point.question;
+  $("pointHint").textContent="ПОДСКАЗКА: "+point.hint;
+
+  const found=Array.isArray(teamData.ingredients)&&teamData.ingredients.includes(point.component);
+  const answers=$("pointAnswers");
+  answers.innerHTML="";
+  $("pointFeedback").innerHTML="";
+
+  if(found){
+    $("pointHint").classList.add("hidden");
+    $("pointQuestion").textContent="КОМПОНЕНТ УЖЕ ПОЛУЧЕН";
+    const feedback=document.createElement("div");
+    feedback.className="point-feedback success";
+    feedback.textContent="Эта точка уже пройдена вашей командой. Компонент «"+COMPONENTS.find(x=>x.id===point.component).name+"» находится в вашей базе.";
+    $("pointFeedback").appendChild(feedback);
+    return;
+  }
+
+  if(!teamData.startedAt){
+    $("pointHint").classList.add("hidden");
+    $("pointQuestion").textContent="СНАЧАЛА ЗАПУСТИТЕ МИССИЮ";
+    const feedback=document.createElement("div");
+    feedback.className="point-feedback info";
+    feedback.textContent="Вернитесь к таймеру и нажмите «ЗАПУСТИТЬ МИССИЮ». После этого вы сможете ответить на вопрос этой точки.";
+    $("pointFeedback").appendChild(feedback);
+    return;
+  }
+
+  const remaining=Math.max(0,GAME_DURATION-(Date.now()-teamData.startedAt));
+  if(teamData.finished||remaining<=0){
+    $("pointHint").classList.add("hidden");
+    $("pointQuestion").textContent="ВРЕМЯ МИССИИ ИСТЕКЛО";
+    const feedback=document.createElement("div");
+    feedback.className="point-feedback error";
+    feedback.textContent="Время вашей миссии завершено. Ответы больше не принимаются.";
+    $("pointFeedback").appendChild(feedback);
+    return;
+  }
+
+  $("pointHint").classList.remove("hidden");
+  point.answers.forEach((answer,index)=>{
+    const button=document.createElement("button");
+    button.type="button";
+    button.className="answer-option";
+    button.textContent=String.fromCharCode(65+index)+". "+answer;
+    button.disabled=checkingAnswer;
+    button.addEventListener("click",()=>checkPointAnswer(point,index));
+    answers.appendChild(button);
+  });
+
+  if(pointFeedbackState&&pointFeedbackState.point===point.number){
+    const feedback=document.createElement("div");
+    feedback.className="point-feedback "+pointFeedbackState.type;
+    feedback.textContent=pointFeedbackState.text;
+    $("pointFeedback").appendChild(feedback);
+  }
+}
+
+async function checkPointAnswer(point,answerIndex){
+  if(checkingAnswer||!teamData||!currentUser)return;
+  const ingredients=Array.isArray(teamData.ingredients)?teamData.ingredients:[];
+  if(ingredients.includes(point.component)){
+    renderPointState();
+    return;
+  }
+  if(!teamData.startedAt||teamData.finished||
+    Date.now()-teamData.startedAt>=GAME_DURATION){
+    pointFeedbackState={point:point.number,type:"error",text:"Время миссии завершено. Ответ не может быть принят."};
+    renderPointState();
+    return;
+  }
+
+  if(answerIndex!==point.correct){
+    pointFeedbackState={
+      point:point.number,
+      type:"error",
+      text:"НЕВЕРНЫЙ ОТВЕТ. Попробуйте ещё раз. Внимательно прочитайте историю и воспользуйтесь подсказкой."
+    };
+    renderPointState();
+    return;
+  }
+
+  checkingAnswer=true;
+  pointFeedbackState=null;
+  renderPointState();
+
+  try{
+    const teamRef=db.collection("teams").doc(currentUser.uid);
+    await db.runTransaction(async transaction=>{
+      const snapshot=await transaction.get(teamRef);
+      if(!snapshot.exists)throw new Error("Команда не найдена.");
+      const data=snapshot.data();
+      const currentIngredients=Array.isArray(data.ingredients)?data.ingredients:[];
+      if(currentIngredients.includes(point.component))return;
+      if(!data.startedAt||data.finished||
+        Date.now()-data.startedAt>=GAME_DURATION){
+        throw new Error("Время миссии завершено.");
+      }
+      transaction.update(teamRef,{
+        ingredients:firebase.firestore.FieldValue.arrayUnion(point.component)
+      });
+    });
+
+    pointFeedbackState={
+      point:point.number,
+      type:"success",
+      text:point.explanation
+    };
+  }catch(error){
+    console.error(error);
+    pointFeedbackState={
+      point:point.number,
+      type:"error",
+      text:"Не удалось сохранить ответ. Проверьте интернет и попробуйте ещё раз. "+error.message
+    };
+  }finally{
+    checkingAnswer=false;
+    renderPointState();
+  }
+}
+
+function openPoint(pointNumber){
+  if(!POINTS.some(item=>item.number===pointNumber))return;
+  activePointNumber=pointNumber;
+  pointFeedbackState=null;
+  renderPointState();
+  $("pointPanel").scrollIntoView({behavior:"smooth",block:"start"});
+}
+
+$("backToDashboard").addEventListener("click",()=>{
+  activePointNumber=null;
+  pointFeedbackState=null;
+  $("pointPanel").classList.add("hidden");
+  $("ingredients").scrollIntoView({behavior:"smooth",block:"center"});
+});
 
 $("registerForm").addEventListener("submit",async event=>{
   event.preventDefault();
@@ -681,11 +950,8 @@ function renderFinaleScene(stage){
   $("finaleReference").textContent=scene.reference;
   $("finaleStep").textContent="ФИНАЛЬНЫЙ ПРОТОКОЛ · "+(stage+1)+" / "+FINALE_SCENES.length;
   $("finaleStar").classList.toggle("hidden",!scene.star);
-  $("finaleNextBtn").textContent=scene.button;
+  $("finaleNextBtn").textContent=scene.last?"ИСТОРИЯ ПРОДОЛЖАЕТСЯ В ТВОЕЙ ЖИЗНИ":scene.button;
   $("finaleNextBtn").disabled=!!scene.last;
-  if(scene.last){
-    $("finaleNextBtn").textContent="ИСТОРИЯ ПРОДОЛЖАЕТСЯ В ТВОЕЙ ЖИЗНИ";
-  }
 }
 
 async function advanceFinale(){
@@ -694,9 +960,7 @@ async function advanceFinale(){
   if(nextStage===currentFinaleStage)return;
   $("finaleNextBtn").disabled=true;
   try{
-    await db.collection("missionControl").doc("finale").update({
-      stage:nextStage
-    });
+    await db.collection("missionControl").doc("finale").update({stage:nextStage});
   }catch(error){
     console.error(error);
     alert("Не удалось переключить финальную сцену: "+error.message);
@@ -775,8 +1039,11 @@ async function initialize(){
   try{
     const result=await auth.signInAnonymously();
     currentUser=result.user;
-    if(isTerminal)initializeTerminal();
-    else listenToTeam();
+    if(isTerminal){
+      initializeTerminal();
+    }else{
+      listenToTeam();
+    }
   }catch(error){
     console.error(error);
     const target=isTerminal?"terminalMessage":"welcomeMessage";
