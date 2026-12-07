@@ -8,24 +8,15 @@
 <title>Миссия: Последняя надежда</title>
 
 <style>
-:root {
-  --bg:#080f1c;
-  --panel:#111d2e;
-  --panel2:#17263a;
-  --blue:#49c7ff;
-  --gold:#e8c77a;
-  --red:#ff555d;
-  --text:#edf4fc;
-  --muted:#91a5bd;
-  --border:#263b53;
+:root{
+  --bg:#080f1c;--panel:#111d2e;--panel2:#17263a;
+  --blue:#49c7ff;--gold:#e8c77a;--red:#ff555d;
+  --text:#edf4fc;--muted:#91a5bd;--border:#263b53
 }
 *{box-sizing:border-box}
 body{
-  margin:0;
-  background:radial-gradient(ellipse at 50% 0%,#18304a 0%,var(--bg) 58%);
-  color:var(--text);
-  font-family:Arial,sans-serif;
-  min-height:100vh;
+  margin:0;background:radial-gradient(ellipse at 50% 0%,#18304a 0%,var(--bg) 58%);
+  color:var(--text);font-family:Arial,sans-serif;min-height:100vh
 }
 button,input,select{font:inherit}
 button{cursor:pointer}
@@ -67,75 +58,55 @@ input:focus,select:focus{border-color:var(--blue)}
 .progress-fill{height:100%;width:0;background:linear-gradient(90deg,#1d9bcf,#65e1b5);transition:width .3s}
 .section-title{margin:28px 0 6px;font-size:18px}
 footer{text-align:center;color:#657b94;font-size:11px;margin-top:35px;line-height:1.8}
-.message{margin-top:15px;padding:12px;border-radius:9px;font-size:13px;line-height:1.5}
-.error{background:#351d29;color:#ffb3b7;border:1px solid #713c48}
-.success{background:#12332f;color:#9be7ca;border:1px solid #398c79}
-
-/* ФИНАЛЬНЫЙ ТЕРМИНАЛ */
 .terminal-hero{text-align:center;padding:45px 10px 28px}
 .terminal-hero h1{font-size:clamp(32px,6vw,58px)}
 .terminal-panel{max-width:760px;margin:auto}
 .terminal-select{font-size:17px;margin-top:10px}
 .ingredient-order{display:grid;gap:10px;margin-top:22px}
-.order-item{
-  display:flex;align-items:center;gap:14px;
-  padding:13px;background:#17263a;border:1px solid #34516e;
-  border-radius:12px;cursor:grab;user-select:none;
-}
+.order-item{display:flex;align-items:center;gap:14px;padding:13px;background:#17263a;border:1px solid #34516e;border-radius:12px;cursor:grab;user-select:none}
 .order-item.dragging{opacity:.35}
 .order-item.over{border-color:var(--blue);background:#203d55}
-.order-number{
-  width:36px;height:36px;display:grid;place-items:center;
-  border-radius:9px;background:#0a1727;color:var(--gold);
-  font-weight:bold;flex-shrink:0;
-}
+.order-number{width:36px;height:36px;display:grid;place-items:center;border-radius:9px;background:#0a1727;color:var(--gold);font-weight:bold;flex-shrink:0}
 .order-symbol{font-size:25px}
 .order-name{font-weight:bold;flex:1}
 .move-buttons{display:flex;gap:5px}
-.move-buttons button{
-  border:1px solid #3c5874;background:#0b1929;color:white;
-  border-radius:7px;padding:8px 11px;font-size:16px
-}
-.terminal-note{
-  padding:14px;margin-top:18px;background:#0a1727;
-  border:1px solid #2c435d;border-radius:10px;
-  color:#a9bdd1;font-size:13px;line-height:1.6
-}
-.result-screen{
-  text-align:center;padding:35px 15px;margin-top:22px;
-  background:radial-gradient(ellipse at center,#3b1724,#120e19 72%);
-  border:1px solid #923e4b;border-radius:16px;
-}
+.move-buttons button{border:1px solid #3c5874;background:#0b1929;color:white;border-radius:7px;padding:8px 11px;font-size:16px}
+.terminal-note{padding:14px;margin-top:18px;background:#0a1727;border:1px solid #2c435d;border-radius:10px;color:#a9bdd1;font-size:13px;line-height:1.6}
+.result-screen{text-align:center;padding:35px 15px;margin-top:22px;background:radial-gradient(ellipse at center,#3b1724,#120e19 72%);border:1px solid #923e4b;border-radius:16px}
 .result-icon{font-size:58px}
-.result-title{
-  color:#ff555d;font-size:clamp(28px,6vw,52px);
-  font-weight:900;letter-spacing:2px;margin:18px 0;
-  text-shadow:0 0 24px #ff333355;
-}
+.result-title{color:#ff555d;font-size:clamp(28px,6vw,52px);font-weight:900;letter-spacing:2px;margin:18px 0;text-shadow:0 0 24px #ff333355}
 .result-text{color:#ffc1c4;line-height:1.7}
 .team-status-list{display:grid;gap:8px;margin-top:15px}
-.team-status{
-  display:flex;justify-content:space-between;gap:12px;
-  padding:12px;background:#0a1727;border:1px solid #263b53;
-  border-radius:9px;font-size:13px
-}
+.team-status{display:flex;justify-content:space-between;gap:12px;padding:12px;background:#0a1727;border:1px solid #263b53;border-radius:9px;font-size:13px}
 .status-done{color:#70dfb0}
 .status-wait{color:#e8c77a}
-.terminal-actions{display:flex;gap:10px;flex-wrap:wrap}
-.secondary{
-  padding:13px 17px;border:1px solid #3a5875;
-  background:#14243a;color:white;border-radius:10px
-}
-.secondary:disabled{opacity:.4}
+.secondary{padding:13px 17px;border:1px solid #3a5875;background:#14243a;color:white;border-radius:10px}
+.secondary:disabled{opacity:.4;cursor:not-allowed}
 .loading-text{color:var(--blue);text-align:center;padding:25px}
+.final-progress{margin-top:20px;padding:18px;background:#091522;border:1px solid #29425d;border-radius:12px}
+.final-count{font-size:30px;color:var(--gold);font-weight:bold}
+.final-hint{font-size:12px;color:var(--muted);line-height:1.6;margin-top:6px}
+#finaleOverlay{
+  position:fixed;inset:0;z-index:9999;background:#030811;
+  display:flex;align-items:center;justify-content:center;
+  padding:25px;text-align:center;overflow:auto
+}
+.finale-content{width:min(850px,100%);margin:auto}
+.finale-eyebrow{color:var(--gold);letter-spacing:5px;font-size:12px;margin-bottom:30px}
+.finale-title{font-size:clamp(34px,8vw,76px);font-weight:900;line-height:1.08;letter-spacing:2px;margin:20px 0}
+.finale-title.red{color:#ff555d;text-shadow:0 0 30px #ff333366}
+.finale-title.blue{color:var(--blue);text-shadow:0 0 30px #49c7ff44}
+.finale-title.gold{color:var(--gold);text-shadow:0 0 30px #e8c77a44}
+.finale-text{max-width:700px;margin:25px auto;color:#d4dfeb;font-size:clamp(17px,3vw,23px);line-height:1.8}
+.finale-reference{color:var(--gold);font-size:14px;letter-spacing:2px;margin-top:25px}
+.finale-step{color:#657b94;font-size:11px;letter-spacing:3px;margin-top:30px}
+.finale-button{margin-top:35px;padding:17px 30px;border:1px solid #49c7ff;background:#10263a;color:white;border-radius:10px;font-weight:bold;font-size:15px}
+.finale-button:hover{background:#183c59}
+.finale-star{font-size:clamp(65px,15vw,120px);margin:15px}
 @media(max-width:520px){
- .container{padding-top:20px}
- .hero{padding-top:45px}
- .panel{padding:19px}
- .grid{gap:8px}
- .ingredient{padding:14px 5px}
- .order-item{gap:9px;padding:10px}
- .order-name{font-size:13px}
+ .container{padding-top:20px}.hero{padding-top:45px}.panel{padding:19px}
+ .grid{gap:8px}.ingredient{padding:14px 5px}
+ .order-item{gap:9px;padding:10px}.order-name{font-size:13px}
  .move-buttons button{padding:7px 9px}
 }
 </style>
@@ -143,51 +114,30 @@ footer{text-align:center;color:#657b94;font-size:11px;margin-top:35px;line-heigh
 
 <body>
 <div class="container">
-
   <div class="top">
     <div class="logo">СЕКРЕТНАЯ ОРГАНИЗАЦИЯ</div>
     <div class="status">● УРОВЕНЬ УГРОЗЫ: КРИТИЧЕСКИЙ</div>
   </div>
 
-  <!-- ОБЫЧНАЯ РЕГИСТРАЦИЯ И ИГРА -->
   <section id="welcome">
     <div class="hero">
       <div class="eyebrow">ЧРЕЗВЫЧАЙНАЯ МИРОВАЯ МИССИЯ</div>
       <h1>ПОСЛЕДНЯЯ<br><span>НАДЕЖДА</span></h1>
-      <p class="subtitle">
-        Мир оказался на грани катастрофы. Неизвестный вирус угрожает
-        уничтожить всё живое. Только вы можете найти компоненты вакцины
-        и остановить заражение.
-      </p>
-      <div class="alert">
-        ВНИМАНИЕ: ВРЕМЯ ОГРАНИЧЕНО. У ВАС ЕСТЬ 80 МИНУТ.
-      </div>
+      <p class="subtitle">Мир оказался на грани катастрофы. Неизвестный вирус угрожает уничтожить всё живое. Только вы можете найти компоненты вакцины и остановить заражение.</p>
+      <div class="alert">ВНИМАНИЕ: ВРЕМЯ ОГРАНИЧЕНО. У ВАС ЕСТЬ 80 МИНУТ.</div>
     </div>
-
     <div class="panel">
       <h2>Регистрация команды</h2>
-      <p class="description">
-        Агенты, представьтесь. Создайте команду и получите доступ
-        к секретной миссии.
-      </p>
-
+      <p class="description">Агенты, представьтесь. Создайте команду и получите доступ к секретной миссии.</p>
       <form id="registerForm">
         <label for="team">Название команды</label>
         <input id="team" maxlength="30" placeholder="Например: Мстители" required>
-
         <label for="members">Имена участников</label>
         <input id="members" maxlength="200" placeholder="Иван, Мария, Алексей">
-
-        <button class="primary" id="registerBtn" type="submit">
-          НАЧАТЬ МИССИЮ →
-        </button>
+        <button class="primary" id="registerBtn" type="submit">НАЧАТЬ МИССИЮ →</button>
       </form>
-
       <div id="welcomeMessage"></div>
-      <p class="small">
-        Используйте один телефон на команду. Не закрывайте страницу
-        во время миссии.
-      </p>
+      <p class="small">Используйте один телефон на команду. Не закрывайте страницу во время миссии.</p>
     </div>
   </section>
 
@@ -200,26 +150,19 @@ footer{text-align:center;color:#657b94;font-size:11px;margin-top:35px;line-heigh
           <div class="small" id="memberTitle"></div>
         </div>
       </div>
-
       <div class="timer-box">
         <div class="timer-label">ВРЕМЯ ДО ЗАВЕРШЕНИЯ МИССИИ</div>
         <div class="timer" id="timer">80:00</div>
         <div class="small" id="timerStatus">Миссия ещё не запущена</div>
         <button class="primary" id="startBtn">ЗАПУСТИТЬ МИССИЮ</button>
       </div>
-
       <h2 class="section-title">База найденных компонентов</h2>
-      <p class="description">
-        В городе спрятаны шесть компонентов. Найдите все шесть
-        и возвращайтесь в штаб.
-      </p>
-
+      <p class="description">В городе спрятаны шесть компонентов. Найдите все шесть и возвращайтесь в штаб.</p>
       <div class="dashboard-head">
         <span class="small">Прогресс поиска</span>
         <strong id="progressText">0 / 6</strong>
       </div>
       <div class="progress-line"><div class="progress-fill" id="progressFill"></div></div>
-
       <div class="grid" id="ingredients">
         <div class="ingredient"><div class="number">ТОЧКА 01</div><div class="symbol">🔒</div><div class="name">Не обнаружен</div></div>
         <div class="ingredient"><div class="number">ТОЧКА 02</div><div class="symbol">🔒</div><div class="name">Не обнаружен</div></div>
@@ -228,76 +171,55 @@ footer{text-align:center;color:#657b94;font-size:11px;margin-top:35px;line-heigh
         <div class="ingredient"><div class="number">ТОЧКА 05</div><div class="symbol">🔒</div><div class="name">Не обнаружен</div></div>
         <div class="ingredient"><div class="number">ТОЧКА 06</div><div class="symbol">🔒</div><div class="name">Не обнаружен</div></div>
       </div>
-
-      <p class="small">
-        Компоненты будут открываться после сканирования QR-кодов.
-        Система проверки QR будет подключена на следующем этапе.
-      </p>
+      <p class="small">Компоненты будут открываться после сканирования QR-кодов. Система проверки QR будет подключена на следующем этапе.</p>
     </div>
   </section>
 
-  <!-- ФИНАЛЬНЫЙ ТЕРМИНАЛ -->
   <section id="terminal" class="hidden">
     <div class="terminal-hero">
       <div class="eyebrow">СЕКРЕТНЫЙ ОБЪЕКТ · ДОСТУП ОГРАНИЧЕН</div>
       <h1>ЦЕНТРАЛЬНАЯ<br><span>ЛАБОРАТОРИЯ</span></h1>
-      <p class="subtitle">
-        Все шесть компонентов доставлены. Осталось собрать вакцину
-        и определить правильную последовательность активации.
-      </p>
+      <p class="subtitle">Все шесть компонентов доставлены. Осталось собрать вакцину и определить правильную последовательность активации.</p>
     </div>
 
     <div class="panel terminal-panel">
       <div class="tag">ФИНАЛЬНЫЙ ПРОТОКОЛ № 006</div>
       <h2 style="margin-top:12px">Идентификация команды</h2>
-      <p class="description">
-        Выберите свою команду из списка зарегистрированных агентов.
-      </p>
-
+      <p class="description">Выберите свою команду из списка зарегистрированных агентов.</p>
       <label for="teamSelect">Ваша команда</label>
       <select id="teamSelect" class="terminal-select">
         <option value="">Загрузка списка команд...</option>
       </select>
-
       <div id="terminalMessage"></div>
 
       <div id="assemblyArea" class="hidden">
         <h2 class="section-title">Сборка вакцины</h2>
-        <p class="description">
-          Расставьте шесть компонентов в предполагаемой правильной
-          последовательности. Перетаскивайте карточки или используйте
-          стрелки справа.
-        </p>
-
+        <p class="description">Расставьте шесть компонентов в предполагаемой правильной последовательности. Перетаскивайте карточки или используйте стрелки справа.</p>
         <div class="ingredient-order" id="ingredientOrder"></div>
-
-        <div class="terminal-note">
-          ВНИМАНИЕ: После запуска экспериментальной процедуры
-          изменить последовательность будет невозможно.
-        </div>
-
-        <button class="primary" id="experimentBtn">
-          ЗАПУСТИТЬ ЭКСПЕРИМЕНТ →
-        </button>
+        <div class="terminal-note">ВНИМАНИЕ: После запуска экспериментальной процедуры изменить последовательность будет невозможно.</div>
+        <button class="primary" id="experimentBtn">ЗАПУСТИТЬ ЭКСПЕРИМЕНТ →</button>
       </div>
 
       <div id="resultScreen" class="result-screen hidden">
         <div class="result-icon">⚠️</div>
         <div class="result-title">ЭКСПЕРИМЕНТ<br>ПРОВАЛЕН</div>
-        <p class="result-text">
-          КРИТИЧЕСКАЯ ОШИБКА.<br>
-          Последовательность компонентов не привела к созданию вакцины.<br>
-          Система не смогла остановить распространение вируса.
-        </p>
+        <p class="result-text">КРИТИЧЕСКАЯ ОШИБКА.<br>Последовательность компонентов не привела к созданию вакцины.<br>Система не смогла остановить распространение вируса.</p>
         <div class="small" id="resultTeam"></div>
       </div>
 
       <div id="teamListArea" class="hidden">
         <h2 class="section-title">Статус команд</h2>
-        <p class="description">
-          Отслеживание прохождения финального протокола.
-        </p>
+        <p class="description">Отслеживание прохождения финального протокола.</p>
         <div class="team-status-list" id="teamStatusList"></div>
+
+        <div class="final-progress">
+          <div class="tag">ГОТОВНОСТЬ К ФИНАЛЬНОМУ ПРОТОКОЛУ</div>
+          <div class="final-count" id="finalCount">0 / 0</div>
+          <div class="final-hint" id="finalHint">Ожидаем возвращения команд.</div>
+        </div>
+
+        <button class="primary" id="openFinaleBtn" disabled>ОТКРЫТЬ ФИНАЛ →</button>
+        <p class="small" id="hostHint">Кнопка станет доступна, когда все команды завершат эксперимент.</p>
       </div>
     </div>
   </section>
@@ -306,6 +228,19 @@ footer{text-align:center;color:#657b94;font-size:11px;margin-top:35px;line-heigh
     МИССИЯ: ПОСЛЕДНЯЯ НАДЕЖДА<br>
     СЕКРЕТНЫЙ ПРОЕКТ · РОЖДЕСТВЕНСКАЯ ИГРА
   </footer>
+</div>
+
+<!-- ОБЩАЯ ФИНАЛЬНАЯ СЦЕНА -->
+<div id="finaleOverlay" class="hidden">
+  <div class="finale-content">
+    <div class="finale-eyebrow" id="finaleEyebrow">СЕКРЕТНЫЙ ПРОТОКОЛ · ФИНАЛ</div>
+    <div class="finale-star hidden" id="finaleStar">✦</div>
+    <div class="finale-title red" id="finaleTitle"></div>
+    <div class="finale-text" id="finaleText"></div>
+    <div class="finale-reference" id="finaleReference"></div>
+    <div class="finale-step" id="finaleStep"></div>
+    <button class="finale-button" id="finaleNextBtn">ПРОДОЛЖИТЬ →</button>
+  </div>
 </div>
 
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
@@ -323,12 +258,10 @@ const firebaseConfig = {
 };
 
 firebase.initializeApp(firebaseConfig);
-
 const auth = firebase.auth();
 const db = firebase.firestore();
 const $ = id => document.getElementById(id);
 const GAME_DURATION = 80 * 60 * 1000;
-
 const isTerminal = new URLSearchParams(location.search).get("terminal") === "1";
 
 let currentUser = null;
@@ -337,476 +270,517 @@ let timerInterval = null;
 let unsubscribe = null;
 let teamUnsubscribe = null;
 let attemptsUnsubscribe = null;
+let finaleUnsubscribe = null;
 let timerExpiredSaved = false;
 
 const COMPONENTS = [
-  {id:"stabilizer", name:"Стабилизатор", symbol:"⚗️"},
-  {id:"antigen", name:"Антиген", symbol:"🧬"},
-  {id:"genetic", name:"Генетический код", symbol:"🧫"},
-  {id:"catalyst", name:"Катализатор", symbol:"🔬"},
-  {id:"immune", name:"Иммунный модуль", symbol:"🛡️"},
-  {id:"activator", name:"Активатор", symbol:"⚡"}
+  {id:"stabilizer",name:"Стабилизатор",symbol:"⚗️"},
+  {id:"antigen",name:"Антиген",symbol:"🧬"},
+  {id:"genetic",name:"Генетический код",symbol:"🧫"},
+  {id:"catalyst",name:"Катализатор",symbol:"🔬"},
+  {id:"immune",name:"Иммунный модуль",symbol:"🛡️"},
+  {id:"activator",name:"Активатор",symbol:"⚡"}
 ];
 
-function showMessage(elementId, message, type) {
-  $(elementId).innerHTML = "";
-  const div = document.createElement("div");
-  div.className = "message " + type;
-  div.textContent = message;
+function showMessage(elementId,message,type){
+  $(elementId).innerHTML="";
+  const div=document.createElement("div");
+  div.className="message "+type;
+  div.textContent=message;
   $(elementId).appendChild(div);
 }
 
-function showGame() {
+function showGame(){
   $("welcome").classList.add("hidden");
   $("game").classList.remove("hidden");
-  if (!teamData) return;
-
-  $("teamTitle").textContent = teamData.teamName || "";
-  $("memberTitle").textContent = teamData.members || "Состав команды не указан";
+  if(!teamData)return;
+  $("teamTitle").textContent=teamData.teamName||"";
+  $("memberTitle").textContent=teamData.members||"Состав команды не указан";
   renderProgress();
   renderTimer();
 }
 
-function showWelcome() {
+function showWelcome(){
   $("game").classList.add("hidden");
   $("welcome").classList.remove("hidden");
 }
 
-function renderProgress() {
-  const ingredients = Array.isArray(teamData.ingredients) ? teamData.ingredients : [];
-  const count = ingredients.length;
-  $("progressText").textContent = count + " / 6";
-  $("progressFill").style.width = (count / 6 * 100) + "%";
+function renderProgress(){
+  const ingredients=Array.isArray(teamData.ingredients)?teamData.ingredients:[];
+  const count=ingredients.length;
+  $("progressText").textContent=count+" / 6";
+  $("progressFill").style.width=(count/6*100)+"%";
 }
 
-function renderTimer() {
-  if (!teamData) return;
-
-  if (!teamData.startedAt) {
-    $("timer").textContent = "80:00";
-    $("timerStatus").textContent = "Миссия ещё не запущена";
+function renderTimer(){
+  if(!teamData)return;
+  if(!teamData.startedAt){
+    $("timer").textContent="80:00";
+    $("timerStatus").textContent="Миссия ещё не запущена";
     $("startBtn").classList.remove("hidden");
     return;
   }
-
-  const remaining = Math.max(0, GAME_DURATION - (Date.now() - teamData.startedAt));
-  const minutes = Math.floor(remaining / 60000);
-  const seconds = Math.floor((remaining % 60000) / 1000);
-
-  $("timer").textContent =
-    String(minutes).padStart(2, "0") + ":" +
-    String(seconds).padStart(2, "0");
-
-  if (remaining <= 0) {
-    $("timerStatus").textContent = "ВРЕМЯ ИСТЕКЛО";
+  const remaining=Math.max(0,GAME_DURATION-(Date.now()-teamData.startedAt));
+  const minutes=Math.floor(remaining/60000);
+  const seconds=Math.floor((remaining%60000)/1000);
+  $("timer").textContent=String(minutes).padStart(2,"0")+":"+String(seconds).padStart(2,"0");
+  if(remaining<=0){
+    $("timerStatus").textContent="ВРЕМЯ ИСТЕКЛО";
     $("startBtn").classList.add("hidden");
-
-    if (!teamData.finished && !timerExpiredSaved) {
-      timerExpiredSaved = true;
-      db.collection("teams").doc(currentUser.uid).update({finished:true})
-        .catch(error => console.error(error));
+    if(!teamData.finished&&!timerExpiredSaved){
+      timerExpiredSaved=true;
+      db.collection("teams").doc(currentUser.uid).update({finished:true}).catch(console.error);
     }
-  } else {
-    $("timerStatus").textContent = "МИССИЯ АКТИВНА";
+  }else{
+    $("timerStatus").textContent="МИССИЯ АКТИВНА";
     $("startBtn").classList.add("hidden");
   }
 }
 
-function listenToTeam() {
-  if (unsubscribe) unsubscribe();
-
-  unsubscribe = db.collection("teams").doc(currentUser.uid)
-    .onSnapshot(snapshot => {
-      if (!snapshot.exists) {
-        teamData = null;
-        showWelcome();
-        return;
-      }
-
-      teamData = snapshot.data();
-
-      // Публикуем только название команды для финального списка.
-      db.collection("publicTeams").doc(currentUser.uid).set({
-        teamName: teamData.teamName || "Без названия"
-      }, {merge:true}).catch(error => {
-        console.error("Не удалось обновить публичный список:", error);
-      });
-
-      timerExpiredSaved = false;
-      showGame();
-
-      clearInterval(timerInterval);
-      if (teamData.startedAt && !teamData.finished) {
-        timerInterval = setInterval(renderTimer, 1000);
-      }
-    }, error => {
-      console.error(error);
-      showMessage("welcomeMessage",
-        "Не удалось загрузить данные команды. Проверьте подключение и настройки Firestore.",
-        "error");
-    });
+function listenToTeam(){
+  if(unsubscribe)unsubscribe();
+  unsubscribe=db.collection("teams").doc(currentUser.uid).onSnapshot(snapshot=>{
+    if(!snapshot.exists){
+      teamData=null;
+      showWelcome();
+      return;
+    }
+    teamData=snapshot.data();
+    db.collection("publicTeams").doc(currentUser.uid).set({
+      teamName:teamData.teamName||"Без названия"
+    },{merge:true}).catch(error=>console.error("Публикация команды:",error));
+    timerExpiredSaved=false;
+    showGame();
+    clearInterval(timerInterval);
+    if(teamData.startedAt&&!teamData.finished)timerInterval=setInterval(renderTimer,1000);
+  },error=>{
+    console.error(error);
+    showMessage("welcomeMessage","Не удалось загрузить данные команды. Проверьте подключение и настройки Firestore.","error");
+  });
 }
 
-$("registerForm").addEventListener("submit", async event => {
+$("registerForm").addEventListener("submit",async event=>{
   event.preventDefault();
-
-  if (!currentUser) {
+  if(!currentUser){
     showMessage("welcomeMessage","Подключаемся к системе. Попробуйте ещё раз через несколько секунд.","error");
     return;
   }
-
-  const teamName = $("team").value.trim();
-  const members = $("members").value.trim();
-  if (!teamName) return;
-
-  $("registerBtn").disabled = true;
-  $("registerBtn").textContent = "РЕГИСТРАЦИЯ...";
-
-  try {
-    const docRef = db.collection("teams").doc(currentUser.uid);
-    const existing = await docRef.get();
-
-    if (existing.exists) {
+  const teamName=$("team").value.trim();
+  const members=$("members").value.trim();
+  if(!teamName)return;
+  $("registerBtn").disabled=true;
+  $("registerBtn").textContent="РЕГИСТРАЦИЯ...";
+  try{
+    const docRef=db.collection("teams").doc(currentUser.uid);
+    const existing=await docRef.get();
+    if(existing.exists){
       showMessage("welcomeMessage","На этом телефоне уже зарегистрирована команда.","error");
       listenToTeam();
       return;
     }
-
-    const batch = db.batch();
-
-    batch.set(docRef, {
-      teamName,
-      members,
-      registeredAt: firebase.firestore.FieldValue.serverTimestamp(),
-      startedAt: null,
-      finished: false,
-      ingredients: []
+    const batch=db.batch();
+    batch.set(docRef,{
+      teamName,members,
+      registeredAt:firebase.firestore.FieldValue.serverTimestamp(),
+      startedAt:null,finished:false,ingredients:[]
     });
-
-    batch.set(db.collection("publicTeams").doc(currentUser.uid), {
-      teamName
-    });
-
+    batch.set(db.collection("publicTeams").doc(currentUser.uid),{teamName});
     await batch.commit();
-
     showMessage("welcomeMessage","Команда успешно зарегистрирована!","success");
     listenToTeam();
-
-  } catch (error) {
+  }catch(error){
     console.error(error);
-    showMessage("welcomeMessage","Ошибка регистрации: " + error.message,"error");
-  } finally {
-    $("registerBtn").disabled = false;
-    $("registerBtn").textContent = "НАЧАТЬ МИССИЮ →";
+    showMessage("welcomeMessage","Ошибка регистрации: "+error.message,"error");
+  }finally{
+    $("registerBtn").disabled=false;
+    $("registerBtn").textContent="НАЧАТЬ МИССИЮ →";
   }
 });
 
-$("startBtn").addEventListener("click", async () => {
-  if (!currentUser || !teamData || teamData.startedAt) return;
-
-  $("startBtn").disabled = true;
-  $("startBtn").textContent = "ЗАПУСК...";
-
-  try {
-    await db.collection("teams").doc(currentUser.uid).update({
-      startedAt: Date.now()
-    });
-  } catch (error) {
+$("startBtn").addEventListener("click",async()=>{
+  if(!currentUser||!teamData||teamData.startedAt)return;
+  $("startBtn").disabled=true;
+  $("startBtn").textContent="ЗАПУСК...";
+  try{
+    await db.collection("teams").doc(currentUser.uid).update({startedAt:Date.now()});
+  }catch(error){
     console.error(error);
-    alert("Не удалось запустить миссию: " + error.message);
-  } finally {
-    $("startBtn").disabled = false;
-    $("startBtn").textContent = "ЗАПУСТИТЬ МИССИЮ";
+    alert("Не удалось запустить миссию: "+error.message);
+  }finally{
+    $("startBtn").disabled=false;
+    $("startBtn").textContent="ЗАПУСТИТЬ МИССИЮ";
   }
 });
 
-/* ---------------- ФИНАЛЬНЫЙ ТЕРМИНАЛ ---------------- */
+/* ФИНАЛЬНЫЙ ТЕРМИНАЛ */
 
-let terminalTeams = [];
-let finalAttempts = {};
-let currentOrder = COMPONENTS.map(item => item.id);
-let draggedId = null;
-let submitting = false;
+let terminalTeams=[];
+let finalAttempts={};
+let currentOrder=COMPONENTS.map(item=>item.id);
+let draggedId=null;
+let submitting=false;
+let finaleData=null;
+let currentFinaleStage=-1;
 
-function renderOrder() {
-  const container = $("ingredientOrder");
-  container.innerHTML = "";
+function renderOrder(){
+  const container=$("ingredientOrder");
+  container.innerHTML="";
+  currentOrder.forEach((id,index)=>{
+    const item=COMPONENTS.find(component=>component.id===id);
+    const card=document.createElement("div");
+    card.className="order-item";
+    card.draggable=true;
+    card.dataset.id=id;
 
-  currentOrder.forEach((id, index) => {
-    const item = COMPONENTS.find(component => component.id === id);
-    const card = document.createElement("div");
-    card.className = "order-item";
-    card.draggable = true;
-    card.dataset.id = id;
+    const number=document.createElement("div");
+    number.className="order-number";
+    number.textContent=String(index+1).padStart(2,"0");
 
-    const number = document.createElement("div");
-    number.className = "order-number";
-    number.textContent = String(index + 1).padStart(2, "0");
+    const symbol=document.createElement("div");
+    symbol.className="order-symbol";
+    symbol.textContent=item.symbol;
 
-    const symbol = document.createElement("div");
-    symbol.className = "order-symbol";
-    symbol.textContent = item.symbol;
+    const name=document.createElement("div");
+    name.className="order-name";
+    name.textContent=item.name;
 
-    const name = document.createElement("div");
-    name.className = "order-name";
-    name.textContent = item.name;
+    const controls=document.createElement("div");
+    controls.className="move-buttons";
 
-    const controls = document.createElement("div");
-    controls.className = "move-buttons";
+    const up=document.createElement("button");
+    up.type="button";up.textContent="↑";up.title="Переместить вверх";
+    up.disabled=index===0;
+    up.addEventListener("click",()=>moveItem(index,-1));
 
-    const up = document.createElement("button");
-    up.type = "button";
-    up.textContent = "↑";
-    up.title = "Переместить вверх";
-    up.disabled = index === 0;
-    up.addEventListener("click", () => moveItem(index, -1));
+    const down=document.createElement("button");
+    down.type="button";down.textContent="↓";down.title="Переместить вниз";
+    down.disabled=index===currentOrder.length-1;
+    down.addEventListener("click",()=>moveItem(index,1));
 
-    const down = document.createElement("button");
-    down.type = "button";
-    down.textContent = "↓";
-    down.title = "Переместить вниз";
-    down.disabled = index === currentOrder.length - 1;
-    down.addEventListener("click", () => moveItem(index, 1));
+    controls.append(up,down);
+    card.append(number,symbol,name,controls);
 
-    controls.append(up, down);
-    card.append(number, symbol, name, controls);
-
-    card.addEventListener("dragstart", () => {
-      draggedId = id;
-      card.classList.add("dragging");
+    card.addEventListener("dragstart",()=>{
+      draggedId=id;card.classList.add("dragging");
     });
-
-    card.addEventListener("dragend", () => {
-      draggedId = null;
-      card.classList.remove("dragging");
-      document.querySelectorAll(".order-item").forEach(el => el.classList.remove("over"));
+    card.addEventListener("dragend",()=>{
+      draggedId=null;card.classList.remove("dragging");
+      document.querySelectorAll(".order-item").forEach(el=>el.classList.remove("over"));
     });
-
-    card.addEventListener("dragover", event => {
-      event.preventDefault();
-      card.classList.add("over");
+    card.addEventListener("dragover",event=>{
+      event.preventDefault();card.classList.add("over");
     });
-
-    card.addEventListener("dragleave", () => card.classList.remove("over"));
-
-    card.addEventListener("drop", event => {
-      event.preventDefault();
-      card.classList.remove("over");
-      if (!draggedId || draggedId === id) return;
-
-      const from = currentOrder.indexOf(draggedId);
-      const to = currentOrder.indexOf(id);
-      currentOrder.splice(from, 1);
-      currentOrder.splice(to, 0, draggedId);
+    card.addEventListener("dragleave",()=>card.classList.remove("over"));
+    card.addEventListener("drop",event=>{
+      event.preventDefault();card.classList.remove("over");
+      if(!draggedId||draggedId===id)return;
+      const from=currentOrder.indexOf(draggedId);
+      const to=currentOrder.indexOf(id);
+      currentOrder.splice(from,1);
+      currentOrder.splice(to,0,draggedId);
       renderOrder();
     });
-
     container.appendChild(card);
   });
 }
 
-function moveItem(index, direction) {
-  const target = index + direction;
-  if (target < 0 || target >= currentOrder.length) return;
-
-  [currentOrder[index], currentOrder[target]] =
-    [currentOrder[target], currentOrder[index]];
-
+function moveItem(index,direction){
+  const target=index+direction;
+  if(target<0||target>=currentOrder.length)return;
+  [currentOrder[index],currentOrder[target]]=[currentOrder[target],currentOrder[index]];
   renderOrder();
 }
 
-function renderTeamOptions() {
-  const select = $("teamSelect");
-  const previous = select.value;
-
-  select.innerHTML = "";
-  const placeholder = document.createElement("option");
-  placeholder.value = "";
-  placeholder.textContent = "Выберите свою команду...";
+function renderTeamOptions(){
+  const select=$("teamSelect");
+  const previous=select.value;
+  select.innerHTML="";
+  const placeholder=document.createElement("option");
+  placeholder.value="";
+  placeholder.textContent="Выберите свою команду...";
   select.appendChild(placeholder);
-
-  terminalTeams.forEach(team => {
-    const option = document.createElement("option");
-    option.value = team.id;
-    option.textContent = team.teamName;
+  terminalTeams.forEach(team=>{
+    const option=document.createElement("option");
+    option.value=team.id;
+    option.textContent=team.teamName;
     select.appendChild(option);
   });
-
-  if (terminalTeams.some(team => team.id === previous)) {
-    select.value = previous;
-  }
+  if(terminalTeams.some(team=>team.id===previous))select.value=previous;
 }
 
-function renderTeamStatuses() {
-  const area = $("teamListArea");
-  const list = $("teamStatusList");
+function renderTeamStatuses(){
+  const area=$("teamListArea");
+  const list=$("teamStatusList");
   area.classList.remove("hidden");
-  list.innerHTML = "";
-
-  terminalTeams.forEach(team => {
-    const row = document.createElement("div");
-    row.className = "team-status";
-
-    const name = document.createElement("span");
-    name.textContent = team.teamName;
-
-    const status = document.createElement("strong");
-    if (finalAttempts[team.id]) {
-      status.textContent = "ЭКСПЕРИМЕНТ ПРОВАЛЕН";
-      status.className = "status-done";
-    } else {
-      status.textContent = "ОЖИДАЕТ";
-      status.className = "status-wait";
+  list.innerHTML="";
+  terminalTeams.forEach(team=>{
+    const row=document.createElement("div");
+    row.className="team-status";
+    const name=document.createElement("span");
+    name.textContent=team.teamName;
+    const status=document.createElement("strong");
+    if(finalAttempts[team.id]){
+      status.textContent="ЭКСПЕРИМЕНТ ПРОВАЛЕН";
+      status.className="status-done";
+    }else{
+      status.textContent="ОЖИДАЕТ";
+      status.className="status-wait";
     }
-
-    row.append(name, status);
+    row.append(name,status);
     list.appendChild(row);
   });
+
+  const total=terminalTeams.length;
+  const completed=terminalTeams.filter(team=>!!finalAttempts[team.id]).length;
+  $("finalCount").textContent=completed+" / "+total;
+
+  const allDone=total>0&&completed===total;
+  if(finaleData&&finaleData.open){
+    $("openFinaleBtn").disabled=true;
+    $("openFinaleBtn").textContent="ФИНАЛ УЖЕ ОТКРЫТ";
+    $("finalHint").textContent="Финальная сцена уже запущена.";
+    $("hostHint").textContent="Продолжайте сцену с помощью кнопки на финальном экране.";
+  }else if(allDone){
+    $("openFinaleBtn").disabled=false;
+    $("openFinaleBtn").textContent="ОТКРЫТЬ ФИНАЛ →";
+    $("finalHint").textContent="Все команды завершили эксперимент. Лаборатория готова к последнему протоколу.";
+    $("hostHint").textContent="Ведущий: нажмите кнопку, когда будете готовы начать развязку.";
+  }else{
+    $("openFinaleBtn").disabled=true;
+    $("openFinaleBtn").textContent="ОТКРЫТЬ ФИНАЛ →";
+    $("finalHint").textContent="Ожидаем завершения экспериментов всеми командами.";
+    $("hostHint").textContent="Кнопка станет доступна, когда все команды завершат эксперимент.";
+  }
 }
 
-function showSelectedTeam() {
-  const teamId = $("teamSelect").value;
-
+function showSelectedTeam(){
+  const teamId=$("teamSelect").value;
   $("assemblyArea").classList.add("hidden");
   $("resultScreen").classList.add("hidden");
-  $("terminalMessage").innerHTML = "";
-
-  if (!teamId) return;
-
-  const team = terminalTeams.find(item => item.id === teamId);
-  if (!team) return;
-
-  if (finalAttempts[teamId]) {
-    $("resultTeam").textContent = "Команда: " + team.teamName;
+  $("terminalMessage").innerHTML="";
+  if(!teamId)return;
+  const team=terminalTeams.find(item=>item.id===teamId);
+  if(!team)return;
+  if(finalAttempts[teamId]){
+    $("resultTeam").textContent="Команда: "+team.teamName;
     $("resultScreen").classList.remove("hidden");
-    showMessage("terminalMessage",
-      "Эта команда уже прошла финальную процедуру. Повторная попытка невозможна.",
-      "error");
+    showMessage("terminalMessage","Эта команда уже прошла финальную процедуру. Повторная попытка невозможна.","error");
     return;
   }
-
-  currentOrder = COMPONENTS.map(item => item.id);
+  currentOrder=COMPONENTS.map(item=>item.id);
   renderOrder();
   $("assemblyArea").classList.remove("hidden");
 }
 
-$("teamSelect").addEventListener("change", showSelectedTeam);
+$("teamSelect").addEventListener("change",showSelectedTeam);
 
-$("experimentBtn").addEventListener("click", async () => {
-  const teamId = $("teamSelect").value;
-  const team = terminalTeams.find(item => item.id === teamId);
-
-  if (!teamId || !team || submitting) return;
-
-  if (finalAttempts[teamId]) {
+$("experimentBtn").addEventListener("click",async()=>{
+  const teamId=$("teamSelect").value;
+  const team=terminalTeams.find(item=>item.id===teamId);
+  if(!teamId||!team||submitting)return;
+  if(finalAttempts[teamId]){
     showMessage("terminalMessage","Эта команда уже отправила эксперимент.","error");
     return;
   }
-
-  if (currentOrder.length !== 6) return;
-
-  submitting = true;
-  $("experimentBtn").disabled = true;
-  $("experimentBtn").textContent = "АНАЛИЗ КОМПОНЕНТОВ...";
-
-  try {
+  if(currentOrder.length!==6)return;
+  submitting=true;
+  $("experimentBtn").disabled=true;
+  $("experimentBtn").textContent="АНАЛИЗ КОМПОНЕНТОВ...";
+  try{
     await db.collection("finalAttempts").doc(teamId).set({
-      teamId: teamId,
-      teamName: team.teamName,
-      order: currentOrder.slice(),
-      failed: true,
-      submittedAt: firebase.firestore.FieldValue.serverTimestamp()
+      teamId,teamName:team.teamName,order:currentOrder.slice(),
+      failed:true,submittedAt:firebase.firestore.FieldValue.serverTimestamp()
     });
-
     $("assemblyArea").classList.add("hidden");
-    $("resultTeam").textContent = "Команда: " + team.teamName;
-
-    showMessage("terminalMessage",
-      "Все шесть компонентов получены. Система запускает анализ...",
-      "success");
-
-    await new Promise(resolve => setTimeout(resolve, 3500));
-
-    $("terminalMessage").innerHTML = "";
+    $("resultTeam").textContent="Команда: "+team.teamName;
+    showMessage("terminalMessage","Все шесть компонентов получены. Система запускает анализ...","success");
+    await new Promise(resolve=>setTimeout(resolve,3500));
+    $("terminalMessage").innerHTML="";
     $("resultScreen").classList.remove("hidden");
-
-    finalAttempts[teamId] = true;
+    finalAttempts[teamId]=true;
     renderTeamStatuses();
-
-  } catch (error) {
+  }catch(error){
     console.error(error);
-    showMessage("terminalMessage",
-      "Не удалось сохранить результат. Проверьте подключение или убедитесь, что команда ещё не проходила финал. " + error.message,
-      "error");
-  } finally {
-    submitting = false;
-    $("experimentBtn").disabled = false;
-    $("experimentBtn").textContent = "ЗАПУСТИТЬ ЭКСПЕРИМЕНТ →";
+    showMessage("terminalMessage","Не удалось сохранить результат. Проверьте подключение или убедитесь, что команда ещё не проходила финал. "+error.message,"error");
+  }finally{
+    submitting=false;
+    $("experimentBtn").disabled=false;
+    $("experimentBtn").textContent="ЗАПУСТИТЬ ЭКСПЕРИМЕНТ →";
   }
 });
 
-function initializeTerminal() {
+/* СЦЕНАРИЙ ФИНАЛЬНОЙ СЦЕНЫ */
+
+const FINALE_SCENES=[
+  {
+    eyebrow:"СИСТЕМНОЕ СООБЩЕНИЕ · КРИТИЧЕСКАЯ ОШИБКА",
+    title:"ЭКСПЕРИМЕНТ<br>ПРОВАЛЕН",
+    color:"red",
+    text:"Все шесть компонентов собраны. Все возможные последовательности проверены. Но вакцина так и не создана. Распространение вируса невозможно остановить.",
+    reference:"ПРОТОКОЛ № 006 · РЕЗУЛЬТАТ: НЕУДАЧА",
+    star:false,
+    button:"ПРОДОЛЖИТЬ →"
+  },
+  {
+    eyebrow:"ПОСЛЕДНИЙ ОТЧЁТ ЛАБОРАТОРИИ",
+    title:"МЫ ИСКАЛИ<br>СПАСЕНИЕ...",
+    color:"red",
+    text:"Мы думали, что достаточно найти правильные компоненты, соединить их в нужном порядке и создать лекарство. Но есть проблема, которую невозможно решить лабораторным экспериментом. Человечество нуждается не просто в лекарстве от болезни. Человеку нужно спасение от греха и смерти.",
+    reference:"РИМЛЯНАМ 3:23 · РИМЛЯНАМ 6:23",
+    star:false,
+    button:"НО В ИСТОРИИ ЕСТЬ ПРОДОЛЖЕНИЕ →"
+  },
+  {
+    eyebrow:"НЕОЖИДАННОЕ СООБЩЕНИЕ",
+    title:"БОГ НЕ ОСТАВИЛ<br>ЧЕЛОВЕЧЕСТВО",
+    color:"blue",
+    text:"Когда люди не могли спасти себя сами, Бог Сам сделал шаг навстречу. Он не послал очередную инструкцию или формулу. Он послал Спасителя. И эта история началась не в лаборатории, а в маленьком городе Вифлееме.",
+    reference:"ЛУКИ 2:10–11",
+    star:true,
+    button:"ПОСМОТРЕТЬ НА НАСТОЯЩЕЕ СПАСЕНИЕ →"
+  },
+  {
+    eyebrow:"РОЖДЕСТВО · ВИФЛЕЕМ",
+    title:"РОДИЛСЯ<br>СПАСИТЕЛЬ",
+    color:"gold",
+    text:"Иисус Христос пришёл в этот мир как Младенец. Не во дворце, не среди богатства и власти. Его положили в ясли, потому что для Него не нашлось места в доме. Но именно Он пришёл, чтобы сделать то, чего не смог сделать ни один человек: победить грех и открыть путь к вечной жизни.",
+    reference:"ЛУКИ 2:6–12",
+    star:true,
+    button:"ПОЧЕМУ ОН ПРИШЁЛ? →"
+  },
+  {
+    eyebrow:"НАСТОЯЩАЯ ПОСЛЕДНЯЯ НАДЕЖДА",
+    title:"ИИСУС —<br>НАША НАДЕЖДА",
+    color:"gold",
+    text:"Иисус не просто родился. Он отдал Свою жизнь за наши грехи и воскрес. Спасение нельзя создать своими силами, заслужить или собрать из правильных поступков. Это Божий дар, который мы принимаем верой. То, что оказалось невозможным для нас, Бог сделал через Иисуса Христа.",
+    reference:"ИОАННА 3:16 · ЕФЕСЯНАМ 2:8–9",
+    star:true,
+    button:"ЗАВЕРШИТЬ ФИНАЛ"
+  },
+  {
+    eyebrow:"ТЕПЕРЬ РЕШЕНИЕ ЗА ТОБОЙ",
+    title:"ТЫ НЕ ДОЛЖЕН<br>ОСТАТЬСЯ БЕЗ НАДЕЖДЫ",
+    color:"blue",
+    text:"Рождество напоминает нам: Бог пришёл к человеку. Иисус Христос приглашает каждого прийти к Нему, признать свою нужду в Спасителе и доверить Ему свою жизнь. Сегодня ты можешь сделать первый шаг: обратиться к Нему в молитве и узнать Его ближе.\n\nНастоящая надежда найдена. Следуй за Ним.",
+    reference:"«Я ЕСМЬ ПУТЬ И ИСТИНА И ЖИЗНЬ» · ИОАННА 14:6",
+    star:true,
+    button:"ФИНАЛ ЗАВЕРШЁН",
+    last:true
+  }
+];
+
+function renderFinaleScene(stage){
+  if(stage<0||stage>=FINALE_SCENES.length)return;
+  currentFinaleStage=stage;
+  const scene=FINALE_SCENES[stage];
+  $("finaleOverlay").classList.remove("hidden");
+  $("finaleEyebrow").textContent=scene.eyebrow;
+  $("finaleTitle").innerHTML=scene.title;
+  $("finaleTitle").className="finale-title "+scene.color;
+  $("finaleText").textContent=scene.text;
+  $("finaleReference").textContent=scene.reference;
+  $("finaleStep").textContent="ФИНАЛЬНЫЙ ПРОТОКОЛ · "+(stage+1)+" / "+FINALE_SCENES.length;
+  $("finaleStar").classList.toggle("hidden",!scene.star);
+  $("finaleNextBtn").textContent=scene.button;
+  $("finaleNextBtn").disabled=!!scene.last;
+  if(scene.last){
+    $("finaleNextBtn").textContent="ИСТОРИЯ ПРОДОЛЖАЕТСЯ В ТВОЕЙ ЖИЗНИ";
+  }
+}
+
+async function advanceFinale(){
+  if(!finaleData||!finaleData.open)return;
+  const nextStage=Math.min(currentFinaleStage+1,FINALE_SCENES.length-1);
+  if(nextStage===currentFinaleStage)return;
+  $("finaleNextBtn").disabled=true;
+  try{
+    await db.collection("missionControl").doc("finale").update({
+      stage:nextStage
+    });
+  }catch(error){
+    console.error(error);
+    alert("Не удалось переключить финальную сцену: "+error.message);
+  }finally{
+    $("finaleNextBtn").disabled=false;
+  }
+}
+
+$("finaleNextBtn").addEventListener("click",advanceFinale);
+
+$("openFinaleBtn").addEventListener("click",async()=>{
+  const total=terminalTeams.length;
+  const completed=terminalTeams.filter(team=>!!finalAttempts[team.id]).length;
+  if(total===0||completed!==total){
+    alert("Финал пока нельзя открыть. Дождитесь завершения эксперимента всеми командами.");
+    return;
+  }
+  $("openFinaleBtn").disabled=true;
+  $("openFinaleBtn").textContent="ЗАПУСК ФИНАЛА...";
+  try{
+    await db.collection("missionControl").doc("finale").set({
+      open:true,
+      stage:0,
+      openedAt:firebase.firestore.FieldValue.serverTimestamp()
+    });
+  }catch(error){
+    console.error(error);
+    alert("Не удалось открыть финал: "+error.message);
+  }
+});
+
+function initializeTerminal(){
   $("welcome").classList.add("hidden");
   $("game").classList.add("hidden");
   $("terminal").classList.remove("hidden");
+  $("terminalMessage").innerHTML='<div class="loading-text">ПОДКЛЮЧЕНИЕ К ЦЕНТРАЛЬНОЙ ЛАБОРАТОРИИ...</div>';
 
-  $("terminalMessage").innerHTML =
-    '<div class="loading-text">ПОДКЛЮЧЕНИЕ К ЦЕНТРАЛЬНОЙ ЛАБОРАТОРИИ...</div>';
-
-  teamUnsubscribe = db.collection("publicTeams").onSnapshot(snapshot => {
-    terminalTeams = snapshot.docs.map(doc => ({
-      id: doc.id,
-      teamName: doc.data().teamName || "Без названия"
-    })).sort((a,b) => a.teamName.localeCompare(b.teamName, "ru"));
-
+  teamUnsubscribe=db.collection("publicTeams").onSnapshot(snapshot=>{
+    terminalTeams=snapshot.docs.map(doc=>({
+      id:doc.id,teamName:doc.data().teamName||"Без названия"
+    })).sort((a,b)=>a.teamName.localeCompare(b.teamName,"ru"));
     renderTeamOptions();
     renderTeamStatuses();
-
-    $("terminalMessage").innerHTML = "";
-    if (terminalTeams.length === 0) {
-      showMessage("terminalMessage",
-        "Пока нет зарегистрированных команд. Ожидаем возвращения агентов.",
-        "error");
+    $("terminalMessage").innerHTML="";
+    if(terminalTeams.length===0){
+      showMessage("terminalMessage","Пока нет зарегистрированных команд. Ожидаем возвращения агентов.","error");
     }
-  }, error => {
+  },error=>{
     console.error(error);
-    showMessage("terminalMessage",
-      "Не удалось загрузить список команд: " + error.message,
-      "error");
+    showMessage("terminalMessage","Не удалось загрузить список команд: "+error.message,"error");
   });
 
-  attemptsUnsubscribe = db.collection("finalAttempts").onSnapshot(snapshot => {
-    finalAttempts = {};
-    snapshot.docs.forEach(doc => {
-      finalAttempts[doc.id] = doc.data();
-    });
+  attemptsUnsubscribe=db.collection("finalAttempts").onSnapshot(snapshot=>{
+    finalAttempts={};
+    snapshot.docs.forEach(doc=>{finalAttempts[doc.id]=doc.data();});
     renderTeamStatuses();
-
-    if ($("teamSelect").value) showSelectedTeam();
-  }, error => {
+    if($("teamSelect").value)showSelectedTeam();
+  },error=>{
     console.error(error);
-    showMessage("terminalMessage",
-      "Не удалось загрузить статусы экспериментов: " + error.message,
-      "error");
+    showMessage("terminalMessage","Не удалось загрузить статусы экспериментов: "+error.message,"error");
+  });
+
+  finaleUnsubscribe=db.collection("missionControl").doc("finale").onSnapshot(snapshot=>{
+    finaleData=snapshot.exists?snapshot.data():null;
+    renderTeamStatuses();
+    if(finaleData&&finaleData.open){
+      renderFinaleScene(Number.isInteger(finaleData.stage)?finaleData.stage:0);
+    }
+  },error=>{
+    console.error(error);
+    showMessage("terminalMessage","Не удалось загрузить состояние финала: "+error.message,"error");
   });
 }
 
-async function initialize() {
-  try {
-    const result = await auth.signInAnonymously();
-    currentUser = result.user;
-
-    if (isTerminal) {
-      initializeTerminal();
-    } else {
-      listenToTeam();
-    }
-  } catch (error) {
+async function initialize(){
+  try{
+    const result=await auth.signInAnonymously();
+    currentUser=result.user;
+    if(isTerminal)initializeTerminal();
+    else listenToTeam();
+  }catch(error){
     console.error(error);
-    const target = isTerminal ? "terminalMessage" : "welcomeMessage";
-    showMessage(target,
-      "Не удалось подключиться к системе: " + error.message,
-      "error");
+    const target=isTerminal?"terminalMessage":"welcomeMessage";
+    showMessage(target,"Не удалось подключиться к системе: "+error.message,"error");
   }
 }
 
