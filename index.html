@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#09111f">
+<title>Миссия: Последняя надежда</title>
+<style>
+:root {
+  --bg:#080f1c;
+  --panel:#111d2e;
+  --panel2:#17263a;
+  --blue:#49c7ff;
+  --gold:#e8c77a;
+  --red:#ff555d;
+  --text:#edf4fc;
+  --muted:#91a5bd;
+  --border:#263b53;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;background:radial-gradient(ellipse at 50% 0%,#18304a 0%,var(--bg) 58%);
+  color:var(--text);font-family:Arial,sans-serif;min-height:100vh;
+}
+button,input{font:inherit}
+button{cursor:pointer}
+.container{width:min(920px,92%);margin:auto;padding:28px 0 60px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.logo{font-size:12px;letter-spacing:3px;color:var(--blue);font-weight:bold}
+.status{font-size:11px;color:#ff8585;border:1px solid #783e48;padding:8px 12px;border-radius:20px}
+.hero{text-align:center;padding:65px 10px 38px}
+.eyebrow{color:var(--gold);font-size:12px;letter-spacing:4px}
+h1{font-size:clamp(34px,8vw,66px);line-height:1.04;margin:18px 0;text-transform:uppercase}
+h1 span{color:var(--blue)}
+.subtitle{color:var(--muted);max-width:570px;margin:auto;line-height:1.7}
+.alert{margin:28px auto 0;max-width:600px;padding:15px;border:1px solid #713c48;background:#351d29;border-radius:12px;color:#ffb3b7;font-size:13px}
+.panel{background:linear-gradient(145deg,#14243a,#0d1828);border:1px solid var(--border);border-radius:18px;padding:25px;box-shadow:0 20px 60px #0005}
+.panel h2{margin:0 0 8px;font-size:21px}
+.description{color:var(--muted);font-size:14px;line-height:1.6;margin:0 0 22px}
+label{display:block;color:#c8d8e9;font-size:13px;margin:17px 0 8px}
+input{width:100%;padding:14px;border:1px solid #334b66;background:#091522;color:white;border-radius:10px;outline:none}
+input:focus{border-color:var(--blue)}
+.primary{width:100%;padding:15px;border:0;border-radius:10px;background:linear-gradient(90deg,#168fc7,#45c9f3);color:#061321;font-weight:bold;margin-top:22px}
+.primary:hover{filter:brightness(1.1)}
+.small{font-size:12px;color:var(--muted);line-height:1.6;margin-top:14px}
+.hidden{display:none!important}
+.dashboard-head{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}
+.team-name{font-size:25px;font-weight:bold}
+.tag{color:var(--blue);font-size:11px;letter-spacing:2px}
+.timer-box{margin:24px 0;padding:22px;text-align:center;background:#091522;border:1px solid #29425d;border-radius:14px}
+.timer{font-size:clamp(42px,10vw,62px);font-weight:bold;letter-spacing:4px;color:var(--gold);font-variant-numeric:tabular-nums}
+.timer-label{font-size:11px;color:var(--muted);letter-spacing:2px;margin-bottom:8px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:18px}
+.ingredient{padding:18px 10px;text-align:center;background:var(--panel2);border:1px solid var(--border);border-radius:12px;min-height:115px}
+.ingredient .number{font-size:12px;color:var(--muted)}
+.ingredient .symbol{font-size:25px;margin:10px 0}
+.ingredient .name{font-size:12px;color:#c7d7e8}
+.ingredient.found{border-color:#398c79;background:#12332f}
+.ingredient.found .symbol{color:#69e0b2}
+.progress-line{height:8px;background:#293b50;border-radius:10px;overflow:hidden;margin-top:12px}
+.progress-fill{height:100%;width:0;background:linear-gradient(90deg,#1d9bcf,#65e1b5);transition:width .3s}
+.section-title{margin:28px 0 6px;font-size:18px}
+.secondary{background:#263b53;color:white;border:1px solid #3b536d;border-radius:9px;padding:11px 15px}
+footer{text-align:center;color:#657b94;font-size:11px;margin-top:35px;line-height:1.8}
+@media(max-width:520px){
+ .container{padding-top:20px}
+ .hero{padding-top:45px}
+ .panel{padding:19px}
+ .grid{gap:8px}
+ .ingredient{padding:14px 5px}
+}
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="top">
+    <div class="logo">СЕКРЕТНАЯ ОРГАНИЗАЦИЯ</div>
+    <div class="status">● УРОВЕНЬ УГРОЗЫ: КРИТИЧЕСКИЙ</div>
+  </div>
+
+  <section id="welcome">
+    <div class="hero">
+      <div class="eyebrow">ЧРЕЗВЫЧАЙНАЯ МИРОВАЯ МИССИЯ</div>
+      <h1>ПОСЛЕДНЯЯ<br><span>НАДЕЖДА</span></h1>
+      <p class="subtitle">Мир оказался на грани катастрофы. Неизвестный вирус угрожает уничтожить всё живое. Только вы можете найти компоненты вакцины и остановить заражение.</p>
+      <div class="alert">ВНИМАНИЕ: ВРЕМЯ ОГРАНИЧЕНО. У ВАС ЕСТЬ 80 МИНУТ.</div>
+    </div>
+
+    <div class="panel">
+      <h2>Регистрация команды</h2>
+      <p class="description">Агенты, представьтесь. Создайте команду и получите доступ к секретной миссии.</p>
+      <form id="registerForm">
+        <label for="team">Название команды</label>
+        <input id="team" maxlength="30" placeholder="Например: Мстители" required>
+        <label for="members">Имена участников</label>
+        <input id="members" maxlength="200" placeholder="Иван, Мария, Алексей">
+        <button class="primary" type="submit">НАЧАТЬ МИССИЮ →</button>
+      </form>
+      <p class="small">Используйте один телефон на команду. Не закрывайте страницу во время миссии.</p>
+    </div>
+  </section>
+
+  <section id="game" class="hidden">
+    <div class="panel">
+      <div class="dashboard-head">
+        <div>
+          <div class="tag">ЗАРЕГИСТРИРОВАННАЯ КОМАНДА</div>
+          <div class="team-name" id="teamTitle"></div>
+          <div class="small" id="memberTitle"></div>
+        </div>
+        <button class="secondary" id="resetBtn">Сбросить демо</button>
+      </div>
+
+      <div class="timer-box">
+        <div class="timer-label">ВРЕМЯ ДО ЗАВЕРШЕНИЯ МИССИИ</div>
+        <div class="timer" id="timer">80:00</div>
+        <div class="small" id="timerStatus">Миссия ещё не запущена</div>
+        <button class="primary" id="startBtn">ЗАПУСТИТЬ МИССИЮ</button>
+      </div>
+
+      <h2 class="section-title">База найденных компонентов</h2>
+      <p class="description">В городе спрятаны шесть компонентов. Найдите все шесть и возвращайтесь в штаб.</p>
+      <div class="dashboard-head">
+        <span class="small">Прогресс поиска</span>
+        <strong id="progressText">0 / 6</strong>
+      </div>
+      <div class="progress-line"><div class="progress-fill" id="progressFill"></div></div>
+
+      <div class="grid" id="ingredients">
+        <div class="ingredient"><div class="number">ТОЧКА 01</div><div class="symbol">🔒</div><div class="name">Не обнаружен</div></div>
+        <div class="ingredient"><div class="number">ТОЧКА 02</div><div class="symbol">🔒</div><div class="name">Не обнаружен</div></div>
+        <div class="ingredient"><div class="number">ТОЧКА 03</div><div class="symbol">🔒</div><div class="name">Не обнаружен</div></div>
+        <div class="ingredient"><div class="number">ТОЧКА 04</div><div class="symbol">🔒</div><div class="name">Не обнаружен</div></div>
+        <div class="ingredient"><div class="number">ТОЧКА 05</div><div class="symbol">🔒</div><div class="name">Не обнаружен</div></div>
+        <div class="ingredient"><div class="number">ТОЧКА 06</div><div class="symbol">🔒</div><div class="name">Не обнаружен</div></div>
+      </div>
+      <p class="small">Компоненты будут открываться после сканирования настоящих QR-кодов. Система проверки QR будет подключена на следующем этапе.</p>
+    </div>
+  </section>
+
+  <footer>
+    МИССИЯ: ПОСЛЕДНЯЯ НАДЕЖДА<br>
+    СЕКРЕТНЫЙ ПРОЕКТ · РОЖДЕСТВЕНСКАЯ ИГРА
+  </footer>
+</div>
+
+<script>
+const STORAGE_KEY = "lastHopeDemo";
+
+let state = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
+let interval = null;
+
+const $ = id => document.getElementById(id);
+
+function save() {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+}
+
+function showGame() {
+  $("welcome").classList.add("hidden");
+  $("game").classList.remove("hidden");
+  $("teamTitle").textContent = state.team;
+  $("memberTitle").textContent = state.members || "Состав команды не указан";
+  renderTimer();
+}
+
+function renderTimer() {
+  if (!state || !state.startedAt || state.finished) {
+    $("timer").textContent = state && state.finished ? "00:00" : "80:00";
+    return;
+  }
+
+  const remaining = Math.max(0, 80 * 60 - Math.floor((Date.now() - state.startedAt) / 1000));
+  const min = Math.floor(remaining / 60);
+  const sec = remaining % 60;
+  $("timer").textContent = String(min).padStart(2,"0") + ":" + String(sec).padStart(2,"0");
+
+  if (remaining === 0) {
+    state.finished = true;
+    save();
+    $("timerStatus").textContent = "ВРЕМЯ ИСТЕКЛО";
+    clearInterval(interval);
+  }
+}
+
+function startTimer() {
+  if (!state.startedAt) {
+    state.startedAt = Date.now();
+    save();
+  }
+  $("startBtn").classList.add("hidden");
+  $("timerStatus").textContent = "МИССИЯ АКТИВНА";
+  renderTimer();
+  interval = setInterval(renderTimer, 1000);
+}
+
+$("registerForm").addEventListener("submit", event => {
+  event.preventDefault();
+  state = {
+    team: $("team").value.trim(),
+    members: $("members").value.trim(),
+    startedAt: null,
+    finished: false
+  };
+  save();
+  showGame();
+});
+
+$("startBtn").addEventListener("click", startTimer);
+
+$("resetBtn").addEventListener("click", () => {
+  if (!confirm("Сбросить демонстрационную регистрацию на этом телефоне?")) return;
+  clearInterval(interval);
+  localStorage.removeItem(STORAGE_KEY);
+  location.reload();
+});
+
+if (state && state.team) {
+  showGame();
+  if (state.startedAt && !state.finished) {
+    $("startBtn").classList.add("hidden");
+    $("timerStatus").textContent = "МИССИЯ АКТИВНА";
+    interval = setInterval(renderTimer, 1000);
+  }
+}
+</script>
+</body>
+</html>
